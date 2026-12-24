@@ -157,16 +157,18 @@ def check_drc(report):
     for v in report["violations"]:
         if v["severity"] != "error":
             continue
-        descriptions = sorted(i["description"] for i in v["items"])
-        if (
-            v["type"] == "hole_clearance"
-            and len(descriptions) == 2
-            and descriptions[0] == "NPTH pad of USB1"
-        ):
-            pad = re.fullmatch(r"Pad (\w+) \[.+\] of USB1 on F.Cu", descriptions[1])
-            gap = re.search(r"actual ([\d.]+) mm", v["description"])
-            if pad and gap and float(gap[1]) >= remaining.get(pad[1], float("inf")):
-                del remaining[pad[1]]
+        # Match on what matters, not KiCad's exact wording: a USB1 NPTH and a
+        # named USB1 pad, and the measured gap in mm.
+        descriptions = [i["description"] for i in v["items"]]
+        holes = [d for d in descriptions if re.match(r"NPTH\b.*\bof USB1\b", d)]
+        pads = [
+            m[1] for d in descriptions if (m := re.match(r"Pad (\w+)\b.*\bof USB1\b", d))
+        ]
+        if v["type"] == "hole_clearance" and len(descriptions) == 2 and holes and pads:
+            pad = pads
+            gap = re.search(r"actual\D*?([\d.]+)\s*mm", v["description"])
+            if gap and float(gap[1]) >= remaining.get(pad[0], float("inf")):
+                del remaining[pad[0]]
                 continue
         errors.append(v)
     if errors:
