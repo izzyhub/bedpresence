@@ -20,8 +20,8 @@ ESP32 ADC a low-impedance source to sample from.
 
 load("@stdlib/interfaces.zen", "Analog", "Spi")
 
-Resistor = Module("@stdlib/generics/Resistor.zen")
-Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Resistor = Module("../components/Passives/Resistor.zen")
+Capacitor = Module("../components/Passives/Capacitor.zen")
 Mcp41010 = Module("../components/MCP41010/MCP41010.zen")
 Terminal = Module("../components/WJ127_5_0_02P/WJ127_5_0_02P.zen")
 

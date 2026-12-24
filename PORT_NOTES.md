@@ -1,5 +1,27 @@
 # Zener port: notes
 
+## Current verified workflow
+
+Run `nix build .#checks.x86_64-linux.zener`. The reviewed board and
+manufacturing files appear in `result/review/`. See the [verification
+guide](elec/catalog/README.md) for check details and limitations.
+
+The board now sets the reference widths and clearances explicitly. Local
+typed wrappers in `zener/components/Passives/` use the original footprints,
+embedded STEP models and LCSC IDs. They cover the fields used here and
+omit the generic modules' SPICE models and inferred ratings. USB1 A1, B1
+and B12 again use solid zone connections. After refilling, all 30 multi-pin
+nets match, with zero unconnected items and just the four existing USB1
+hole clearances. The exported PCB remains the authority for the TC2050
+unused pads because the compiler's separate .net file merges them.
+
+---
+
+## Original evaluation archive
+
+The following notes describe the initial port before these changes. Use
+the workflow above for current commands, measurements and limitations.
+
 Branch `port/zener`. This is an evaluation of [Diode's Zener](https://github.com/diodeinc/pcb)
 (`pcb` CLI, v0.4.119) as a replacement for atopile. The port is in `zener/`. The atopile
 sources (`elec/src`, `ato.yaml`) and the atopile layout (`elec/layout/default`) are unchanged.

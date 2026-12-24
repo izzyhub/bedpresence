@@ -1,0 +1,30 @@
+"""Use the original land patterns and preserve supplier identity."""
+
+load("@stdlib/units.zen", "Resistance", "Voltage")
+load("@stdlib/generics/_tables.zen", "format_value")
+
+package = config(str)
+value = config(Resistance)
+mpn = config(str)
+manufacturer = config(str)
+voltage = config(Voltage, optional=True)
+P1 = io(Net)
+P2 = io(Net)
+
+lcsc = {
+    "0402WGF1001TCE": "C11702",
+    "0402WGF4021TCE": "C43251",
+    "0402WGF1002TCE": "C25744",
+    "0402WGF5101TCE": "C25905",
+}
+
+Component(
+    name="R",
+    prefix="R",
+    type="resistor",
+    part=Part(mpn=mpn, manufacturer=manufacturer),
+    symbol=Symbol("@stdlib/kicad-symbols/Device.kicad_symdir/R_Small.kicad_sym"),
+    footprint=File("R" + package + ".kicad_mod"),
+    pins={"1": P1, "2": P2},
+    properties={"LCSC": lcsc[mpn], "value": format_value(value, voltage), "package": package, "resistance": value},
+)

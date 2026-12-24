@@ -1,6 +1,6 @@
 """AMS1117-3.3 LDO with its input and output capacitors."""
 
-Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Capacitor = Module("../components/Passives/Capacitor.zen")
 Ams1117 = Module("../components/AMS1117_3_3/AMS1117_3_3.zen")
 
 VIN = io(Power(voltage="4.75V to 15V"))

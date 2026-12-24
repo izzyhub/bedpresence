@@ -6,8 +6,8 @@ IO39-IO42. Every other GPIO is passed through as an optional io.
 
 load("@stdlib/interfaces.zen", "Jtag", "Usb2")
 
-Resistor = Module("@stdlib/generics/Resistor.zen")
-Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Resistor = Module("../components/Passives/Resistor.zen")
+Capacitor = Module("../components/Passives/Capacitor.zen")
 Wroom = Module("../components/ESP32_S3_WROOM_1/ESP32_S3_WROOM_1.zen")
 Button = Module("../components/SKRPACE010/SKRPACE010.zen")
 

@@ -2,7 +2,7 @@
 
 load("@stdlib/interfaces.zen", "Usb2")
 
-Resistor = Module("@stdlib/generics/Resistor.zen")
+Resistor = Module("../components/Passives/Resistor.zen")
 Receptacle = Module("../components/KH_TYPE_C_16P/KH_TYPE_C_16P.zen")
 
 VBUS = io(Power(voltage="5V"))

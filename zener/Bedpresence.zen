@@ -7,6 +7,7 @@ trimmed per sensor; the sense nodes go to ADC1 pins (ADC1 keeps working while
 WiFi is on; ADC2 does not). The pots share one SPI bus with a chip select each.
 """
 
+load("@stdlib/board.zen", "BoardConfig", "Constraints", "Copper", "DesignRules", "Holes", "NetClass")
 load("@stdlib/interfaces.zen", "Analog", "Jtag", "Spi", "Usb2")
 
 UsbC = Module("modules/UsbC.zen")
@@ -50,4 +51,18 @@ Esp32S3(name="MCU", V3V3=V3V3, GND=GND, USB=USB, JTAG=JTAG, **gpio)
 for n in range(1, 5):
     MountingHole(name="H%d" % n, P1=GND)
 
-Board(name="Bedpresence", layers=2, path="layout/Bedpresence")
+rules = DesignRules(
+    constraints=Constraints(
+        copper=Copper(
+            minimum_clearance=0.2,
+            minimum_track_width=0.2,
+            minimum_annular_width=0.1,
+            minimum_via_diameter=0.5,
+            copper_to_hole_clearance=0.25,
+            copper_to_edge_clearance=0.5,
+        ),
+        holes=Holes(minimum_through_hole=0.3, hole_to_hole_clearance=0.25),
+    ),
+    netclasses=[NetClass(name="Default", clearance=0.2, track_width=0.2, via_diameter=0.6, via_drill=0.3)],
+)
+Board(name="Bedpresence", layers=2, config=BoardConfig(design_rules=rules), path="layout/Bedpresence")
