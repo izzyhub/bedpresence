@@ -1,0 +1,22 @@
+#pragma experiment("TRAITS")
+from "generics/interfaces.ato" import Power
+from "parts/STMicroelectronics_USBLC6_2SC6/STMicroelectronics_USBLC6_2SC6.ato" import STMicroelectronics_USBLC6_2SC6_package
+
+module ESD2Ch:
+    """
+    USBLC6-2SC6: two-line rail-to-rail ESD clamp.
+    Each line is steered to `power.vcc` / `power.gnd` through low-capacitance
+    diodes, with a TVS across the rail. Tie `power` to the rail the protected
+    lines live on (VBUS for USB data, 3V3 for the FSR sense lines).
+    """
+    power = new Power
+    signal io1
+    signal io2
+
+    ic = new STMicroelectronics_USBLC6_2SC6_package
+    ic.1 ~ io1
+    ic.6 ~ io1
+    ic.3 ~ io2
+    ic.4 ~ io2
+    ic.2 ~ power.gnd
+    ic.5 ~ power.vcc

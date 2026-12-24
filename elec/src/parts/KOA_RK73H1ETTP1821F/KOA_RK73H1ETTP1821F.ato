@@ -1,0 +1,17 @@
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component KOA_RK73H1ETTP1821F_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C2479705", date="2026-12-18T20:33:18.944249+00:00", checksum="5764055ff623093df1a203a843e25e3ac391e95158d92deac8cca90da4ea3a1f">
+
+    trait is_atomic_part<manufacturer="KOA", partnumber="RK73H1ETTP1821F", footprint="R0402.kicad_mod", symbol="RK73H1ETTP1821F.kicad_sym", model="R0402_L1.0-W0.5-H0.4.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C2479705", manufacturer="KOA", partno="RK73H1ETTP1821F">
+    trait has_designator_prefix<prefix="R">
+
+    # pins
+    pin 2
+    pin 1

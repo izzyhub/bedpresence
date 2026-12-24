@@ -3,6 +3,7 @@ from "parts/Shenzhen_Kinghelm_Elec_KH_TYPE_C_16P/Shenzhen_Kinghelm_Elec_KH_TYPE_
 from "generics/interfaces.ato" import Power
 from "generics/interfaces.ato" import USB2
 import Resistor
+from "esd.ato" import ESD2Ch
 
 module GenericUSBConn:
     power = new Power
@@ -35,3 +36,9 @@ module USBCConn from GenericUSBConn:
 
     conn.CC1 ~ cc1_res.unnamed[0]; cc1_res.unnamed[1] ~ power.gnd
     conn.CC2 ~ cc2_res.unnamed[0]; cc2_res.unnamed[1] ~ power.gnd
+
+    # ESD clamp on the data lines, referenced to VBUS, right at the connector
+    esd = new ESD2Ch
+    esd.power ~ power
+    esd.io1 ~ usb2.dp
+    esd.io2 ~ usb2.dm

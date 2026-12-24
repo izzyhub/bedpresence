@@ -1,5 +1,13 @@
 requires-atopile: ^0.15.0
 
+# Upstream registry/components API (*.atopileapi.com) does not resolve.
+# Parts are served by a local stand-in: run `python elec/tools/parts_server.py`
+# in another terminal before `ato build`. Registry packages are installed from
+# a checkout of github.com/atopile/packages at ../atopile-packages.
+services:
+  components:
+    url: http://127.0.0.1:8747
+
 builds:
   default:
     entry: elec/src/bedpresence.ato:Bedpresence
@@ -9,3 +17,6 @@ dependencies:
 - type: registry
   identifier: atopile/mounting-holes
   release: 0.2.0
+- type: file
+  identifier: atopile/ti-tlv75901
+  path: ..\atopile-packages\packages\ti-tlv75901
