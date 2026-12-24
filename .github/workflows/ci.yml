@@ -1,19 +1,98 @@
+name: CI
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # cache-nix-action purges stale caches
 
 jobs:
-  build:
+  # Offline, sandboxed checks: KiCad DRC, layout helper scripts, formatting,
+  # and an atopile smoke test.
+  check:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Build
-        uses: docker://ghcr.io/atopile/atopile-kicad
+      - uses: nixbuild/nix-quick-install-action@v36
+        with:
+          nix_conf: |
+            keep-env-derivations = true
+            keep-outputs = true
 
-      - name: Upload Combined Artifacts
-        uses: actions/upload-artifact@v3
+      - name: Restore and save Nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 8G
+          purge: true
+          purge-prefixes: nix-${{ runner.os }}-
+          purge-created: 0
+          purge-primary-key: never
+
+      - name: nix flake check
+        run: nix flake check -L --keep-going
+
+      - name: Collect DRC report
+        if: always()
+        run: nix run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports
+          path: reports
+
+  # Full atopile build (needs network + atopile sign-in for the part picker).
+  build:
+    needs: check # reuse the Nix store cache that job saves...
+    if: ${{ !cancelled() }} # ...but still build if a check failed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: nixbuild/nix-quick-install-action@v36
+        with:
+          nix_conf: |
+            keep-env-derivations = true
+            keep-outputs = true
+
+      - name: Restore Nix store
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          save: false
+
+      # Part picking on atopile 0.15 needs an atopile sign-in. Store the
+      # session JSON from `ato auth login` (see README) as ATOPILE_SESSION.
+      - name: Restore atopile sign-in
+        id: auth
+        env:
+          ATOPILE_SESSION: ${{ secrets.ATOPILE_SESSION }}
+        run: |
+          if [ -z "$ATOPILE_SESSION" ]; then
+            echo "::warning::ATOPILE_SESSION secret not set; skipping ato build (part picking needs sign-in)"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p ~/.config/atopile
+          printf '%s' "$ATOPILE_SESSION" > ~/.config/atopile/clerk_oauth_session.json
+          chmod 600 ~/.config/atopile/clerk_oauth_session.json
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+
+      - name: ato build
+        if: steps.auth.outputs.enabled == 'true'
+        env:
+          PYTHON_KEYRING_BACKEND: keyring.backends.null.Keyring # use the file session
+        run: nix develop .#ci -c ato build --frozen
+
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.auth.outputs.enabled == 'true'
         with:
           name: build
           path: build

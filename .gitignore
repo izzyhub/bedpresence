@@ -52,3 +52,10 @@ __pycache__/
 # constraints on every build; not source). Keep the repo lean.
 elec/src/parts/Samsung_Electro_Mechanics_*/
 elec/src/parts/UNI_ROYAL_*/
+
+# direnv (use flake)
+.direnv/
+
+# nix build outputs
+result
+result-*

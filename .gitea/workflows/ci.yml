@@ -1,0 +1,118 @@
+# Gitea Actions. Gitea runs .gitea/workflows and ignores .github/workflows
+# when this directory exists; keep the two in sync.
+#
+# Works on either kind of act_runner:
+#  - a host/NixOS runner with Nix already installed (used as-is), or
+#  - a Docker runner (e.g. ubuntu-latest -> catthehacker image), where Nix is
+#    installed single-user and the store is cached with actions/cache.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect Nix
+        id: nix
+        run: |
+          if command -v nix >/dev/null 2>&1; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: nixbuild/nix-quick-install-action@v36
+        if: steps.nix.outputs.present != 'true'
+        with:
+          nix_conf: |
+            experimental-features = nix-command flakes
+            keep-env-derivations = true
+            keep-outputs = true
+
+      - name: Restore and save Nix store
+        if: steps.nix.outputs.present != 'true'
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          gc-max-store-size-linux: 8G
+
+      - name: nix flake check
+        run: nix --extra-experimental-features 'nix-command flakes' flake check -L --keep-going
+
+      - name: Collect DRC report
+        if: always()
+        run: nix --extra-experimental-features 'nix-command flakes' run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true
+
+      - uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: reports
+          path: reports
+
+  build:
+    needs: check
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect Nix
+        id: nix
+        run: |
+          if command -v nix >/dev/null 2>&1; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: nixbuild/nix-quick-install-action@v36
+        if: steps.nix.outputs.present != 'true'
+        with:
+          nix_conf: |
+            experimental-features = nix-command flakes
+            keep-env-derivations = true
+            keep-outputs = true
+
+      - name: Restore Nix store
+        if: steps.nix.outputs.present != 'true'
+        uses: nix-community/cache-nix-action@v7
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+          save: false
+
+      # Part picking on atopile 0.15 needs an atopile sign-in. Store the
+      # session JSON from `ato auth login` (see README) as ATOPILE_SESSION.
+      - name: Restore atopile sign-in
+        id: auth
+        env:
+          ATOPILE_SESSION: ${{ secrets.ATOPILE_SESSION }}
+        run: |
+          if [ -z "$ATOPILE_SESSION" ]; then
+            echo "::warning::ATOPILE_SESSION secret not set; skipping ato build (part picking needs sign-in)"
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p ~/.config/atopile
+          printf '%s' "$ATOPILE_SESSION" > ~/.config/atopile/clerk_oauth_session.json
+          chmod 600 ~/.config/atopile/clerk_oauth_session.json
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+
+      - name: ato build
+        if: steps.auth.outputs.enabled == 'true'
+        env:
+          PYTHON_KEYRING_BACKEND: keyring.backends.null.Keyring # use the file session
+        run: nix --extra-experimental-features 'nix-command flakes' develop .#ci -c ato build --frozen
+
+      - uses: actions/upload-artifact@v3
+        if: always() && steps.auth.outputs.enabled == 'true'
+        with:
+          name: build
+          path: build
