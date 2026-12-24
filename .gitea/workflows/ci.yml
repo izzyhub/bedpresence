@@ -1,11 +1,9 @@
-# Gitea Actions. Gitea runs .gitea/workflows and ignores .github/workflows
-# when this directory exists; keep the two in sync.
-#
-# Works on either kind of act_runner:
-#  - a host/NixOS runner with Nix already installed (used as-is), or
-#  - a Docker runner (e.g. ubuntu-latest -> catthehacker image), where Nix is
-#    installed single-user and the store is cached with actions/cache.
-name: CI
+# Gitea Actions, on sophie's host Nix runners (izzanetics-nix*, labels
+# `nix` / `nix-build`). Gitea ignores .github/workflows once this directory
+# exists.
+name: ci
+
+run-name: ci
 
 on:
   push:
@@ -13,106 +11,70 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Offline, sandboxed checks: KiCad DRC, layout helper scripts, formatting,
+  # and an atopile smoke test. See `checks` in flake.nix.
   check:
-    runs-on: ubuntu-latest
+    runs-on: nix-build
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository code
+        uses: actions/checkout@v4
 
-      - name: Detect Nix
-        id: nix
-        run: |
-          if command -v nix >/dev/null 2>&1; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Flake check
+        run: nix flake check -L --keep-going
 
-      - uses: nixbuild/nix-quick-install-action@v36
-        if: steps.nix.outputs.present != 'true'
-        with:
-          nix_conf: |
-            experimental-features = nix-command flakes
-            keep-env-derivations = true
-            keep-outputs = true
-
-      - name: Restore and save Nix store
-        if: steps.nix.outputs.present != 'true'
-        uses: nix-community/cache-nix-action@v7
-        with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
-          gc-max-store-size-linux: 8G
-
-      - name: nix flake check
-        run: nix --extra-experimental-features 'nix-command flakes' flake check -L --keep-going
-
-      - name: Collect DRC report
+      - name: DRC report
         if: always()
-        run: nix --extra-experimental-features 'nix-command flakes' run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true
+        run: nix run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true
 
-      - uses: actions/upload-artifact@v3
+      # Best effort: a Gitea without artifact storage skips it.
+      - name: Upload reports
         if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v3
         with:
           name: reports
           path: reports
+          retention-days: 14
 
+  # Full atopile build: `--frozen` fails if the PCB would change.
   build:
-    needs: check
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
+    runs-on: nix-build
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository code
+        uses: actions/checkout@v4
 
-      - name: Detect Nix
-        id: nix
-        run: |
-          if command -v nix >/dev/null 2>&1; then
-            echo "present=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "present=false" >> "$GITHUB_OUTPUT"
-          fi
+      # The runner is a long-lived host user, so keep atopile's config (and the
+      # sign-in session, if any) in a per-run directory instead of its HOME.
+      - name: atopile config dir
+        run: echo "XDG_CONFIG_HOME=$(mktemp -d)" >> "$GITHUB_ENV"
 
-      - uses: nixbuild/nix-quick-install-action@v36
-        if: steps.nix.outputs.present != 'true'
-        with:
-          nix_conf: |
-            experimental-features = nix-command flakes
-            keep-env-derivations = true
-            keep-outputs = true
-
-      - name: Restore Nix store
-        if: steps.nix.outputs.present != 'true'
-        uses: nix-community/cache-nix-action@v7
-        with:
-          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.nix', 'flake.lock') }}
-          restore-prefixes-first-match: nix-${{ runner.os }}-
-          save: false
-
-      # Part picking on atopile 0.15 needs an atopile sign-in. Store the
-      # session JSON from `ato auth login` (see README) as ATOPILE_SESSION.
+      # Only needed if some part still goes through atopile's (sign-in only)
+      # picker; the passives are pinned in elec/src/parts. ATOPILE_SESSION is
+      # the session JSON from `ato auth login` (see README).
       - name: Restore atopile sign-in
-        id: auth
         env:
           ATOPILE_SESSION: ${{ secrets.ATOPILE_SESSION }}
         run: |
-          if [ -z "$ATOPILE_SESSION" ]; then
-            echo "::warning::ATOPILE_SESSION secret not set; skipping ato build (part picking needs sign-in)"
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          if [ -n "$ATOPILE_SESSION" ]; then
+            mkdir -p "$XDG_CONFIG_HOME/atopile"
+            printf '%s' "$ATOPILE_SESSION" > "$XDG_CONFIG_HOME/atopile/clerk_oauth_session.json"
+            chmod 600 "$XDG_CONFIG_HOME/atopile/clerk_oauth_session.json"
           fi
-          mkdir -p ~/.config/atopile
-          printf '%s' "$ATOPILE_SESSION" > ~/.config/atopile/clerk_oauth_session.json
-          chmod 600 ~/.config/atopile/clerk_oauth_session.json
-          echo "enabled=true" >> "$GITHUB_OUTPUT"
 
       - name: ato build
-        if: steps.auth.outputs.enabled == 'true'
         env:
-          PYTHON_KEYRING_BACKEND: keyring.backends.null.Keyring # use the file session
-        run: nix --extra-experimental-features 'nix-command flakes' develop .#ci -c ato build --frozen
+          PYTHON_KEYRING_BACKEND: keyring.backends.null.Keyring # file session only
+        run: nix develop .#ci -c ato build --frozen
 
-      - uses: actions/upload-artifact@v3
-        if: always() && steps.auth.outputs.enabled == 'true'
+      - name: Clean up atopile config dir
+        if: always()
+        run: rm -rf "$XDG_CONFIG_HOME"
+
+      - name: Upload build
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v3
         with:
           name: build
           path: build
+          retention-days: 14
