@@ -1,0 +1,31 @@
+"""AMS1117-3.3 LDO with its input and output capacitors."""
+
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Ams1117 = Module("../components/AMS1117_3_3/AMS1117_3_3.zen")
+
+VIN = io(Power(voltage="4.75V to 15V"))
+VOUT = io(Power(voltage="3.3V"))
+GND = io(Ground)
+
+Ams1117(name="U6", VIN=VIN, VOUT=VOUT, GND=GND)
+Capacitor(
+    name="C1",
+    value="10uF 10%",
+    package="0805",
+    voltage="25V",
+    mpn="CL21A106KAYNNNE",
+    manufacturer="Samsung Electro-Mechanics",
+    P1=VIN,
+    P2=GND,
+)
+
+# The AMS1117 datasheet calls for >=22uF on the output for stability.
+Capacitor(
+    name="C2",
+    value="22uF 20%",
+    package="0805",
+    mpn="CL21A226MAQNNNE",
+    manufacturer="Samsung Electro-Mechanics",
+    P1=VOUT,
+    P2=GND,
+)

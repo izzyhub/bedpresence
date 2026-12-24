@@ -1,0 +1,33 @@
+"""Shenzhen Kinghelm KH-TYPE-C-16P USB 2.0 Type-C receptacle (LCSC C709357)."""
+
+load("@stdlib/interfaces.zen", "Usb2")
+
+VBUS = io(Power)
+GND = io(Ground)
+USB = io(Usb2)
+CC1 = io(Net)
+CC2 = io(Net)
+SBU1 = io(Net, optional=True)
+SBU2 = io(Net, optional=True)
+
+Component(
+    name="KH_TYPE_C_16P",
+    symbol=Symbol(library="KH-TYPE-C-16P.kicad_sym"),
+    footprint=File("USB-C-SMD_KH-TYPE-C-16P.kicad_mod"),
+    prefix="USB",
+    part=Part(mpn="KH-TYPE-C-16P", manufacturer="Shenzhen Kinghelm Elec"),
+    properties={"LCSC": "C709357"},
+    pins={
+        "VBUS": VBUS,
+        "GND": GND,
+        "EP": GND,  # shell tabs
+        "DP1": USB.D.P,
+        "DP2": USB.D.P,
+        "DN1": USB.D.N,
+        "DN2": USB.D.N,
+        "CC1": CC1,
+        "CC2": CC2,
+        "SBU1": SBU1,
+        "SBU2": SBU2,
+    },
+)

@@ -1,0 +1,77 @@
+"""
+One force-sensitive-resistor channel:
+
+    V3V3 -- R_limit -- [MCP41010 as rheostat] -- SENSE -- FSR (via screw terminal) -- GND
+                                                  |
+                                                  +-- R_filter --+-- ADC
+                                                                 |
+                                                              C_filter -- GND
+
+PW0 (wiper) is tied to PB0 so the pot is a 2-terminal variable resistor;
+without it the PA0-PB0 path is a fixed 10k and SPI writes do nothing.
+
+The 4.02k limit resistor caps the wiper current at ~0.8mA: the MCP41010's
+absolute-max wiper current is 1mA, and at a low code a hard-pressed FSR
+(a few hundred ohms) would otherwise pull >10mA through it.
+
+The 1k + 100nF RC filters noise picked up on the long FSR leads and gives the
+ESP32 ADC a low-impedance source to sample from.
+"""
+
+load("@stdlib/interfaces.zen", "Analog", "Spi")
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Mcp41010 = Module("../components/MCP41010/MCP41010.zen")
+Terminal = Module("../components/WJ127_5_0_02P/WJ127_5_0_02P.zen")
+
+# Channel number (1-4). Only used to reproduce the reference board's
+# designators: Zener derives refdes from refdes-shaped instance names.
+n = config(int)
+
+V3V3 = io(Power(voltage="3.3V"))
+GND = io(Ground)
+SPI = io(Spi)
+ADC = io(Analog)
+
+POT_A = Net()
+SENSE = Net()
+
+Mcp41010(name="U" + str(n), VDD=V3V3, GND=GND, SPI=SPI, PA0=POT_A, PW0=SENSE, PB0=SENSE)
+Capacitor(
+    name="C" + str(5 + n),  # pot decoupling
+    value="100nF 10%",
+    package="0402",
+    mpn="CL05B104KO5NNNC",
+    manufacturer="Samsung Electro-Mechanics",
+    P1=V3V3,
+    P2=GND,
+)
+Resistor(
+    name="R" + str(7 + n),  # wiper current limit
+    value="4.02k 1%",
+    package="0402",
+    mpn="0402WGF4021TCE",
+    manufacturer="UNI-ROYAL(Uniroyal Elec)",
+    P1=V3V3,
+    P2=POT_A,
+)
+Terminal(name="P" + str(n), P1=SENSE, P2=GND)
+Resistor(
+    name="R" + str(3 + n),  # ADC filter
+    value="1k 1%",
+    package="0402",
+    mpn="0402WGF1001TCE",
+    manufacturer="UNI-ROYAL(Uniroyal Elec)",
+    P1=SENSE,
+    P2=ADC,
+)
+Capacitor(
+    name="C" + str(9 + n),  # ADC filter
+    value="100nF 10%",
+    package="0402",
+    mpn="CL05B104KO5NNNC",
+    manufacturer="Samsung Electro-Mechanics",
+    P1=ADC,
+    P2=GND,
+)

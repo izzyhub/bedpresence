@@ -1,0 +1,56 @@
+"""Espressif ESP32-S3-WROOM-1-N16R2 module (LCSC C2913205)."""
+
+# GPIOs bonded out on the WROOM-1 (IO19/IO20 are the USB pins).
+GPIOS = [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    45,
+    46,
+    47,
+    48,
+]
+
+V3V3 = io(Power(voltage="3.0V to 3.6V"))
+GND = io(Ground)
+EN = io(Net)
+TXD0 = io(Net, optional=True)
+RXD0 = io(Net, optional=True)
+IO = {n: io("IO" + str(n), Net, optional=True) for n in GPIOS}
+
+Component(
+    name="ESP32_S3",
+    symbol=Symbol(library="ESP32-S3-WROOM-1-N16R2.kicad_sym"),
+    footprint=File("WIRELM-SMD_ESP32-S3-WROOM-1.kicad_mod"),
+    prefix="U",
+    part=Part(mpn="ESP32-S3-WROOM-1-N16R2", manufacturer="Espressif Systems"),
+    properties={"LCSC": "C2913205"},
+    pins={"3V3": V3V3, "GND": GND, "EN": EN, "TXD0": TXD0, "RXD0": RXD0} | {"IO" + str(n): IO[n] for n in GPIOS},
+)
