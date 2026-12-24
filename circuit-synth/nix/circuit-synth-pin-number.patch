@@ -1,0 +1,22 @@
+--- a/src/circuit_synth/kicad/sch_gen/circuit_loader.py	2026-12-23 18:19:40.227792986 -0800
++++ b/src/circuit_synth/kicad/sch_gen/circuit_loader.py	2026-12-23 18:19:40.255934890 -0800
+@@ -282,14 +282,11 @@
+             # Enhanced pin identification - store the most specific identifier available
+             pin_identifier = None
+ 
+-            # First check if name is available (most specific)
+-            if "name" in pin_data and pin_data["name"] != "~":
+-                pin_identifier = pin_data["name"]
+-                logger.debug(
+-                    f"Using pin name '{pin_identifier}' for {comp_ref} in net {net_name}"
+-                )
+-            # Then check for number
+-            elif "number" in pin_data:
++            # Pin numbers are unique within a symbol; names are not (USB-C
++            # "D+" on A6/B6, three "GND"s) and KiCad 10's Device:R/C pins are
++            # both named "". Matching by name collapsed all those pins onto
++            # the first one. (bedpresence patch; upstream issue #619, PR #611)
++            if "number" in pin_data and str(pin_data["number"]):
+                 pin_identifier = str(pin_data["number"])
+                 logger.debug(
+                     f"Using pin number '{pin_identifier}' for {comp_ref} in net {net_name}"
