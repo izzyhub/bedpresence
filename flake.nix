@@ -74,6 +74,27 @@
             '';
           };
 
+          # circuit-synth port (circuit-synth/): Python -> KiCad 10 schematic.
+          # circuit-synth and kicad-sch-api are built from pinned PyPI sdists.
+          csPkgs = pkgs.callPackage ./circuit-synth/nix/packages.nix { };
+          kicadSymbolDir = "${kicad.libraries.symbols}/share/kicad/symbols";
+          # Same interpreter KiCad's pcbnew module is built for, so one env
+          # can also run circuit-synth/tools/build_lib.py.
+          circuit-synth-python = pkgs.python3.withPackages (_: [ csPkgs.circuit-synth ]);
+
+          # `nix run .#circuit-synth [OUTDIR]`: generate the KiCad project.
+          circuit-synth = pkgs.writeShellApplication {
+            name = "bedpresence-circuit-synth";
+            runtimeInputs = [
+              circuit-synth-python
+              kicad
+            ];
+            text = ''
+              export KICAD10_SYMBOL_DIR="''${KICAD10_SYMBOL_DIR:-${kicadSymbolDir}}"
+              exec python3 circuit-synth/bedpresence.py "$@"
+            '';
+          };
+
           # `nix run .#drc`: KiCad DRC on the committed layout.
           drc = pkgs.writeShellApplication {
             name = "bedpresence-drc";
@@ -94,7 +115,11 @@
             kicad-mcp-pro
             build
             drc
+            circuit-synth
+            circuit-synth-python
             ;
+          inherit (csPkgs) kicad-sch-api;
+          circuit-synth-lib = csPkgs.circuit-synth;
         };
     in
     {
@@ -122,6 +147,7 @@
           drc = app p.drc "Run KiCad DRC on the committed layout";
           ato = app p.atopile "atopile CLI";
           kicad-mcp-pro = app p.kicad-mcp-pro "KiCad MCP Pro server (stdio)";
+          circuit-synth = app p.circuit-synth "Generate the circuit-synth port's KiCad project";
         }
       );
 
@@ -171,6 +197,51 @@
                 cat $out/layout_check.txt
               '';
 
+          # circuit-synth port: generate the schematic offline, export its
+          # netlist with KiCad and compare it with the routed reference board
+          # (fails on any connectivity/part difference). ERC is recorded in
+          # $out but doesn't gate: circuit-synth's output has known violations
+          # (see PORT_NOTES.md).
+          circuit-synth =
+            let
+              csSrc = lib.fileset.toSource {
+                root = ./.;
+                fileset = lib.fileset.unions [
+                  ./circuit-synth
+                  ./elec/tools
+                  ./elec/layout
+                ];
+              };
+            in
+            pkgs.runCommand "bedpresence-circuit-synth"
+              {
+                nativeBuildInputs = [
+                  p.circuit-synth-python
+                  p.kicad
+                ];
+              }
+              ''
+                export HOME=$TMPDIR PYTHONPYCACHEPREFIX=$TMPDIR/pycache
+                export KICAD10_SYMBOL_DIR=${p.kicad.libraries.symbols}/share/kicad/symbols
+                cp -r ${csSrc} src && chmod -R u+w src && cd src
+                python3 circuit-synth/bedpresence.py circuit-synth/kicad > generate.log 2>&1 \
+                  || { tail -50 generate.log; exit 1; }
+                sch=circuit-synth/kicad/bedpresence/bedpresence.kicad_sch
+                kicad-cli sch export netlist -o circuit-synth/kicad/bedpresence-kicad.net $sch
+                mkdir -p $out
+                kicad-cli sch erc --format json -o $out/erc.json $sch
+                kicad-cli sch erc -o $out/erc.txt $sch | tee $out/erc-summary.txt
+                cp -r circuit-synth/kicad circuit-synth/lib $out/
+                python3 elec/tools/netlist.py compare elec/layout/default/default.kicad_pcb \
+                  circuit-synth/kicad/bedpresence-kicad.net > $out/compare.txt \
+                  || { cat $out/compare.txt; exit 1; }
+                cat $out/compare.txt
+                # circuit-synth's own netlist must agree too
+                python3 elec/tools/netlist.py compare elec/layout/default/default.kicad_pcb \
+                  circuit-synth/kicad/bedpresence/bedpresence.net > $out/compare-circuit-synth.txt \
+                  || { cat $out/compare-circuit-synth.txt; exit 1; }
+              '';
+
           formatting = pkgs.runCommand "nixfmt-check" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             nixfmt --check ${./flake.nix}
             touch $out
@@ -196,6 +267,21 @@
               pkgs.git
               pkgs.nixfmt
             ];
+          };
+
+          # circuit-synth port: `python3 circuit-synth/bedpresence.py`.
+          circuit-synth = pkgs.mkShell {
+            packages = [
+              p.circuit-synth-python
+              p.kicad
+              pkgs.git
+              pkgs.nixfmt
+            ];
+            env = {
+              KICAD10_SYMBOL_DIR = "${p.kicad.libraries.symbols}/share/kicad/symbols";
+              # pcbnew, for circuit-synth/tools/build_lib.py
+              PYTHONPATH = "${p.kicad.base}/${pkgs.python3.sitePackages}";
+            };
           };
 
           # Lean shell for CI.
