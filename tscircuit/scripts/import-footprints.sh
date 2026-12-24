@@ -38,8 +38,8 @@ cp "$src"/atopile/mounting-holes/parts/MountingHole_3_2_M3_Pad/MountingHole_3.2_
 # tscircuit maps a pin to its pads only if those pads overlap; the WROOM-1's
 # 3x3 array of separate GND pads ("41") gets no PCB port at all, so pin 41
 # silently drops off the GND net. Bridge the array with one copper-only pad
-# "41" (no mask, no paste: the stencil and mask openings stay the module's
-# 9-pad pattern). Electrically it's the same GND pad.
+# "41" for routing only. scripts/finish.py removes it to recover the
+# original nine mask openings before KiCad refills the ground planes.
 python3 - "$out/WIRELM-SMD_ESP32-S3-WROOM-1.kicad_mod" <<'PY'
 import sys
 path = sys.argv[1]

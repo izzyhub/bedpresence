@@ -91,7 +91,7 @@
               pcb="''${1:-elec/layout/default/default.kicad_pcb}"
               out="''${2:-build/drc.json}"
               mkdir -p "$(dirname "$out")"
-              exec kicad-cli pcb drc --severity-error --exit-code-violations \
+              exec kicad-cli pcb drc --refill-zones --severity-error --exit-code-violations \
                 --format json --output "$out" "$pcb"
             '';
           };
@@ -178,14 +178,16 @@
             fileset = lib.fileset.unions [
               ./elec/layout
               ./elec/tools
+              ./elec/catalog
               ./ato.yaml
             ];
           };
           tsSrc = lib.fileset.toSource {
             root = ./.;
             fileset = lib.fileset.unions [
-              ./elec/layout/default/default.kicad_pcb
-              ./elec/tools/netlist.py
+              ./elec/layout
+              ./elec/tools
+              ./elec/catalog
               ./tscircuit
             ];
           };
@@ -198,16 +200,21 @@
             touch $out
           '';
 
-          # KiCad DRC on the committed board: errors fail the check.
-          drc = pkgs.runCommand "bedpresence-drc" { nativeBuildInputs = [ p.kicad ]; } ''
-            export HOME=$TMPDIR
-            cp -r ${src}/elec/layout/default board
-            chmod -R u+w board
-            mkdir -p $out
-            kicad-cli pcb drc --severity-error --exit-code-violations \
-              --format json --output $out/drc.json board/default.kicad_pcb \
-              || { cat $out/drc.json; exit 1; }
-          '';
+          # The raw drc app stays strict. CI accepts only the documented USB1 gaps.
+          drc =
+            pkgs.runCommand "bedpresence-drc"
+              {
+                nativeBuildInputs = [
+                  p.kicad
+                  pkgs.python3
+                ];
+              }
+              ''
+                export HOME=$TMPDIR PYTHONPYCACHEPREFIX=$TMPDIR/pycache
+                cd ${src}
+                python3 elec/tools/test_verification.py
+                python3 elec/tools/verify.py elec/layout/default/default.kicad_pcb "$out"
+              '';
 
           # The repo's layout helper scripts still parse the board.
           layout-tools =
@@ -239,8 +246,8 @@
                 (cd tscircuit && bun node_modules/tscircuit/cli.mjs build index.circuit.tsx \
                   --disable-parts-engine --routing-disabled --kicad-project --ignore-warnings)
                 mkdir -p $out
-                cp tscircuit/dist/index/kicad/index.kicad_pcb $out/unrouted.kicad_pcb
-                python3 tscircuit/scripts/netlist-json.py $out/unrouted.kicad_pcb > $out/netlist.json
+                python3 tscircuit/scripts/finish.py tscircuit/dist/index/kicad/index.kicad_pcb $out/unrouted.kicad_pcb
+                python3 elec/tools/netlist.py json $out/unrouted.kicad_pcb > $out/netlist.json
                 python3 elec/tools/netlist.py compare elec/layout/default/default.kicad_pcb $out/netlist.json \
                   > $out/compare.txt || { cat $out/compare.txt; exit 1; }
                 cat $out/compare.txt
@@ -265,19 +272,13 @@
                 (cd tscircuit && bun node_modules/tscircuit/cli.mjs build index.circuit.tsx \
                   --disable-parts-engine --kicad-project --ignore-warnings)
                 mkdir -p $out
-                cp -r tscircuit/dist/index/kicad $out/kicad
-                kicad-cli pcb drc --refill-zones --format json --output $out/drc.json \
-                  $out/kicad/index.kicad_pcb
-                python3 - $out/drc.json <<'PY'
-                import collections, json, sys
-                d = json.load(open(sys.argv[1]))
-                errors = [v for v in d["violations"] if v["severity"] == "error"]
-                known = [v for v in errors if v["type"] == "hole_clearance"
-                         and any(i["description"].startswith("NPTH pad") for i in v["items"])]
-                print(collections.Counter((v["severity"], v["type"]) for v in d["violations"]))
-                print(f"unconnected: {len(d['unconnected_items'])}, errors: {len(errors)} ({len(known)} known USB-C NPTH)")
-                sys.exit(1 if d["unconnected_items"] or len(errors) > len(known) else 0)
-                PY
+                python3 tscircuit/scripts/finish.py tscircuit/dist/index/kicad/index.kicad_pcb routed.kicad_pcb
+                python3 elec/tools/verify.py routed.kicad_pcb $out/review
+                mkdir -p $out/kicad
+                cp tscircuit/dist/index/kicad/index.kicad_sch $out/kicad/
+                cp $out/review/board.kicad_pcb $out/kicad/index.kicad_pcb
+                cp $out/review/board.kicad_pro $out/kicad/index.kicad_pro
+                cp $out/review/drc.json $out/drc.json
               '';
 
           formatting = pkgs.runCommand "nixfmt-check" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''

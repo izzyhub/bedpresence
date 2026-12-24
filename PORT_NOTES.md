@@ -1,5 +1,40 @@
 # tscircuit port: notes
 
+## Current verified workflow
+
+Run `nix build .#checks.x86_64-linux.tscircuit-layout` from the repository
+root. Open `result/review/board.kicad_pcb` with its matching project.
+See [verification](elec/catalog/README.md) for the full output list.
+
+`tscircuit/index.circuit.tsx` uses 0.20 mm tracks and pad gaps, 0.25 mm
+hole clearance and 0.50 mm board edge and pour margins. With 0.60/0.30 mm
+vias, set the minimum drill-to-drill gap to 0.50 mm to leave 0.20 mm
+between annuli. Recalculate this for other via sizes. These settings are
+a starting point for similar two-layer boards. The rails still use signal
+widths and the USB pair needs engineering review.
+
+The raw export needs three corrections in `tscircuit/scripts/finish.py`.
+The routing bridge on U7 gets an unwanted solder mask opening, U5 gets
+paste despite being a bare programming contact, and only F.Cu receives
+the antenna keepout. After correcting these, KiCad refills the ground planes
+and checks both connectivity and manufacturing layers. The routed board
+matches all 30 multi-pin nets. Only the four original USB1 errors remain
+under the reference rules.
+
+To review an existing raw export in a fresh output directory, from the root:
+
+```sh
+python3 tscircuit/scripts/finish.py tscircuit/dist/index/kicad/index.kicad_pcb /tmp/routed.kicad_pcb
+python3 elec/tools/verify.py /tmp/routed.kicad_pcb build/review-01
+```
+
+---
+
+## Original evaluation archive
+
+The following notes describe the initial port before these changes. Use
+the workflow above for current commands, measurements and limitations.
+
 This branch ports the bedpresence board from atopile to
 [tscircuit](https://github.com/tscircuit/tscircuit) (React/TypeScript, CLI `tsci`).
 The port is in `tscircuit/`. The atopile sources (`elec/src`, `ato.yaml`) and the

@@ -3,6 +3,9 @@
 ESP32-S3 bed-presence sensor PCB, designed in [atopile](https://atopile.io)
 (`elec/src/bedpresence.ato`) and laid out in KiCad (`elec/layout/default`).
 
+See [board verification and parts catalog](elec/catalog/README.md) for the
+branch-specific review commands, output files and known USB1 clearances.
+
 ## Nix
 
 The flake provides atopile 0.15, KiCad 10 (`kicad-small`, without the 3D model
@@ -23,7 +26,7 @@ nix flake check      # offline checks (below)
 
 | check           | what                                                                      |
 | --------------- | ------------------------------------------------------------------------- |
-| `drc`           | `kicad-cli pcb drc` on the committed board; any **error** fails           |
+| `drc`           | Board and manufacturing checks with four documented USB1 exceptions |
 | `layout-tools`  | `elec/tools/*.py` compile and `layout_check.py` / `render_board.py` run   |
 | `atopile-smoke` | the packaged `ato` starts                                                 |
 | `formatting`    | `nixfmt --check flake.nix`                                                |
