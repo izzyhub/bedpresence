@@ -1,0 +1,18 @@
+{
+  "name": "bedpresence-tscircuit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "bedpresence PCB ported from atopile to tscircuit",
+  "type": "module",
+  "main": "index.circuit.tsx",
+  "scripts": {
+    "build": "tsci build index.circuit.tsx --disable-parts-engine",
+    "kicad": "tsci export index.circuit.tsx -f kicad_pcb -o dist/bedpresence.kicad_pcb --disable-parts-engine",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "tscircuit": "0.0.3388",
+    "typescript": "^5.9.0"
+  }
+}
