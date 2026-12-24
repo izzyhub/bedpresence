@@ -103,7 +103,7 @@
               pcb="''${1:-elec/layout/default/default.kicad_pcb}"
               out="''${2:-build/drc.json}"
               mkdir -p "$(dirname "$out")"
-              exec kicad-cli pcb drc --severity-error --exit-code-violations \
+              exec kicad-cli pcb drc --refill-zones --severity-error --exit-code-violations \
                 --format json --output "$out" "$pcb"
             '';
           };
@@ -161,6 +161,16 @@
             fileset = lib.fileset.unions [
               ./elec/layout
               ./elec/tools
+              ./elec/catalog
+              ./ato.yaml
+            ];
+          };
+          # Everything `ato build` reads.
+          atoSrc = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.unions [
+              ./elec/src
+              ./elec/layout
               ./ato.yaml
             ];
           };
@@ -173,16 +183,45 @@
             touch $out
           '';
 
-          # KiCad DRC on the committed board: errors fail the check.
-          drc = pkgs.runCommand "bedpresence-drc" { nativeBuildInputs = [ p.kicad ]; } ''
-            export HOME=$TMPDIR
-            cp -r ${src}/elec/layout/default board
-            chmod -R u+w board
-            mkdir -p $out
-            kicad-cli pcb drc --severity-error --exit-code-violations \
-              --format json --output $out/drc.json board/default.kicad_pcb \
-              || { cat $out/drc.json; exit 1; }
-          '';
+          # Full atopile build, offline: the dependencies are vendored and every
+          # passive is pinned (elec/src/parts), so the part picker is never
+          # called. --frozen fails if the committed PCB is out of date with the
+          # .ato source. The BOM and generated outputs land in $out.
+          ato-build =
+            pkgs.runCommand "bedpresence-ato-build"
+              {
+                nativeBuildInputs = [
+                  p.atopile
+                  p.kicad
+                  pkgs.git
+                ];
+              }
+              ''
+                export HOME=$TMPDIR XDG_CONFIG_HOME=$TMPDIR/config
+                export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+                cp -r ${atoSrc} work
+                chmod -R u+w work
+                cd work
+                ato build --frozen
+                mkdir -p $out
+                cp -r build/builds/default/. $out/
+              '';
+
+          # The raw drc app stays strict. CI accepts only the documented USB1 gaps.
+          drc =
+            pkgs.runCommand "bedpresence-drc"
+              {
+                nativeBuildInputs = [
+                  p.kicad
+                  pkgs.python3
+                ];
+              }
+              ''
+                export HOME=$TMPDIR PYTHONPYCACHEPREFIX=$TMPDIR/pycache
+                cd ${src}
+                python3 elec/tools/test_verification.py
+                python3 elec/tools/verify.py elec/layout/default/default.kicad_pcb "$out"
+              '';
 
           # The repo's layout helper scripts still parse the board.
           layout-tools =
