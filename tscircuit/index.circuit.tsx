@@ -5,7 +5,7 @@ import { PlacementContext } from "./lib/placement"
 import reference from "./reference-placement.json"
 
 export default () => (
-  <board width={reference.board.width} height={reference.board.height} layers={2}>
+  <board width={reference.board.width} height={reference.board.height} layers={2} routeRemaining pcbStyle={{ viaPadDiameter: 0.6, viaHoleDiameter: 0.3 }}>
     <PlacementContext.Provider value={reference.parts as any}>
       <Bedpresence />
     </PlacementContext.Provider>

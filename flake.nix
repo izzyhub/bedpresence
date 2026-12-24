@@ -17,6 +17,15 @@
       # (atopile has no MCP server any more: `ato mcp` was removed after 0.14.0.)
       kicadMcpProVersion = "4.37.0";
 
+      # tscircuit port (tscircuit/): hash of the fixed-output `bun install`.
+      # bun only installs the host platform's optional native packages, so
+      # the hash is per system. To update: set it to lib.fakeHash and copy the
+      # hash from the error of `nix build .#tscircuit-node-modules`.
+      tscircuitDepsHash = {
+        x86_64-linux = "sha256-870qG63oqnH8y7p1DEYqpvYYIHaypeWazwDiv2i7Ris=";
+        aarch64-linux = "sha256-4GrFCxL5b066yQ5D1/YMZB8BPmV9B7iIHxwpP8jAi9s=";
+      };
+
       mkPackages =
         pkgs:
         let
@@ -86,6 +95,39 @@
                 --format json --output "$out" "$pcb"
             '';
           };
+
+          # tscircuit's npm dependencies, fetched once by bun from tscircuit/bun.lock
+          # as a fixed-output derivation (network allowed, output pinned by hash).
+          # No patching (a FOD can't refer to the store); the CLI runs under bun.
+          tscircuit-node-modules = pkgs.stdenvNoCC.mkDerivation {
+            pname = "bedpresence-tscircuit-node-modules";
+            version = "0.1.0";
+            src = lib.fileset.toSource {
+              root = ./tscircuit;
+              fileset = lib.fileset.unions [
+                ./tscircuit/package.json
+                ./tscircuit/bun.lock
+              ];
+            };
+            nativeBuildInputs = [
+              pkgs.bun
+              pkgs.cacert
+            ];
+            dontConfigure = true;
+            buildPhase = ''
+              export HOME=$TMPDIR
+              bun install --frozen-lockfile --ignore-scripts --no-progress
+            '';
+            installPhase = ''
+              rm -rf node_modules/.cache
+              mkdir -p $out
+              cp -r node_modules $out/
+            '';
+            dontFixup = true;
+            outputHashMode = "recursive";
+            outputHashAlgo = "sha256";
+            outputHash = tscircuitDepsHash.${pkgs.stdenv.hostPlatform.system};
+          };
         in
         {
           inherit
@@ -94,6 +136,7 @@
             kicad-mcp-pro
             build
             drc
+            tscircuit-node-modules
             ;
         };
     in
@@ -138,6 +181,14 @@
               ./ato.yaml
             ];
           };
+          tsSrc = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.unions [
+              ./elec/layout/default/default.kicad_pcb
+              ./elec/tools/netlist.py
+              ./tscircuit
+            ];
+          };
         in
         {
           # The compiler imports and runs (catches the SIGILL problem above).
@@ -171,6 +222,64 @@
                 cat $out/layout_check.txt
               '';
 
+          # tscircuit port: build it offline and check its netlist against the
+          # KiCad reference board (same parts, designators and connectivity).
+          tscircuit-netlist =
+            pkgs.runCommand "bedpresence-tscircuit-netlist"
+              {
+                nativeBuildInputs = [
+                  pkgs.bun
+                  pkgs.python3
+                ];
+              }
+              ''
+                export HOME=$TMPDIR PYTHONPYCACHEPREFIX=$TMPDIR/pycache
+                cp -r ${tsSrc} work && chmod -R u+w work && cd work
+                ln -s ${p.tscircuit-node-modules}/node_modules tscircuit/node_modules
+                (cd tscircuit && bun node_modules/tscircuit/cli.mjs build index.circuit.tsx \
+                  --disable-parts-engine --routing-disabled --kicad-project --ignore-warnings)
+                mkdir -p $out
+                cp tscircuit/dist/index/kicad/index.kicad_pcb $out/unrouted.kicad_pcb
+                python3 tscircuit/scripts/netlist-json.py $out/unrouted.kicad_pcb > $out/netlist.json
+                python3 elec/tools/netlist.py compare elec/layout/default/default.kicad_pcb $out/netlist.json \
+                  > $out/compare.txt || { cat $out/compare.txt; exit 1; }
+                cat $out/compare.txt
+              '';
+
+          # tscircuit port, autorouted on the reference placement, then KiCad DRC.
+          # Fails on unrouted connections or on any DRC error except the USB-C
+          # footprint's NPTH hole clearance (also present on the reference board).
+          tscircuit-layout =
+            pkgs.runCommand "bedpresence-tscircuit-layout"
+              {
+                nativeBuildInputs = [
+                  pkgs.bun
+                  pkgs.python3
+                  p.kicad
+                ];
+              }
+              ''
+                export HOME=$TMPDIR
+                cp -r ${tsSrc} work && chmod -R u+w work && cd work
+                ln -s ${p.tscircuit-node-modules}/node_modules tscircuit/node_modules
+                (cd tscircuit && bun node_modules/tscircuit/cli.mjs build index.circuit.tsx \
+                  --disable-parts-engine --kicad-project --ignore-warnings)
+                mkdir -p $out
+                cp -r tscircuit/dist/index/kicad $out/kicad
+                kicad-cli pcb drc --refill-zones --format json --output $out/drc.json \
+                  $out/kicad/index.kicad_pcb
+                python3 - $out/drc.json <<'PY'
+                import collections, json, sys
+                d = json.load(open(sys.argv[1]))
+                errors = [v for v in d["violations"] if v["severity"] == "error"]
+                known = [v for v in errors if v["type"] == "hole_clearance"
+                         and any(i["description"].startswith("NPTH pad") for i in v["items"])]
+                print(collections.Counter((v["severity"], v["type"]) for v in d["violations"]))
+                print(f"unconnected: {len(d['unconnected_items'])}, errors: {len(errors)} ({len(known)} known USB-C NPTH)")
+                sys.exit(1 if d["unconnected_items"] or len(errors) > len(known) else 0)
+                PY
+              '';
+
           formatting = pkgs.runCommand "nixfmt-check" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             nixfmt --check ${./flake.nix}
             touch $out
@@ -195,6 +304,8 @@
               pkgs.python3
               pkgs.git
               pkgs.nixfmt
+              # tscircuit port: `cd tscircuit && bun install && bunx tsci ...`
+              pkgs.bun
             ];
           };
 
