@@ -1,30 +1,45 @@
-"""Use the original land patterns and preserve supplier identity."""
+"""A resistor chosen from the vendored catalog (elec/catalog/parts.json).
+
+Give the value the circuit needs and the package. The one catalog part whose
+nominal value and tolerance lie within it is used, with its land pattern,
+MPN and LCSC number. A tighter tolerance is accepted, a looser one or a
+different nominal is not. Pass mpn to choose between several matches.
+"""
 
 load("@stdlib/units.zen", "Resistance", "Voltage")
 load("@stdlib/generics/_tables.zen", "format_value")
+load("../../catalog.zen", "PARTS")
 
 package = config(str)
-value = config(Resistance)
-mpn = config(str)
-manufacturer = config(str)
+value = config(Resistance, help="Required value; the chosen part must lie within it")
+mpn = config(str, optional=True, help="Choose between several matching catalog parts")
 voltage = config(Voltage, optional=True)
 P1 = io(Net)
 P2 = io(Net)
 
-lcsc = {
-    "0402WGF1001TCE": "C11702",
-    "0402WGF4021TCE": "C43251",
-    "0402WGF1002TCE": "C25744",
-    "0402WGF5101TCE": "C25905",
-}
+matches = [
+    key
+    for key, part in PARTS.items()
+    if part["type"] == "resistor"
+    and part["package"] == package
+    and Resistance(part["value"]).within(value)
+    and (not mpn or key == mpn)
+]
+if len(matches) != 1:
+    error(
+        "%s %s resistor: %d catalog parts match %s. Add one to elec/catalog/parts.json and run nix run .#zener-build, or pass mpn."
+        % (value, package, len(matches), matches)
+    )
+PART = PARTS[matches[0]]
+actual = Resistance(PART["value"])
 
 Component(
     name="R",
     prefix="R",
     type="resistor",
-    part=Part(mpn=mpn, manufacturer=manufacturer),
+    part=Part(mpn=matches[0], manufacturer=PART["manufacturer"]),
     symbol=Symbol("@stdlib/kicad-symbols/Device.kicad_symdir/R_Small.kicad_sym"),
-    footprint=File("R" + package + ".kicad_mod"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
     pins={"1": P1, "2": P2},
-    properties={"LCSC": lcsc[mpn], "value": format_value(value, voltage), "package": package, "resistance": value},
+    properties={"LCSC": PART["lcsc"], "value": format_value(actual, voltage), "package": package, "resistance": actual},
 )

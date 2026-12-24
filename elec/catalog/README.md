@@ -34,11 +34,19 @@ expected edits change. Review these workarounds after any upgrade.
   with no reduction in gap. Other errors and unconnected items fail.
   `nix run .#drc` remains strict and exits nonzero on the existing board.
   Resolve or confirm these gaps with the fabricator before ordering.
-- The verifier checks nine Gerber files for completion, checks the dimensions
-  and positions of all 49 U7 front mask and paste flashes, rejects U5 paste
-  flashes and counts plated and unplated drill hits including slots.
-  The X2 reader targets KiCad's 4.6 metric output. Inspect the Gerbers in a
-  viewer for copper, silkscreen, routing and registration. F.svg and mirrored
+- The verifier checks nine Gerber files for completion. Every pad on the
+  front and back mask and paste layers must be flashed exactly once at its
+  position and size, including mask and paste margins, and nothing else may
+  be flashed. This covers U7's exposed ground lands and the bare U5 contacts,
+  which must have no paste. Every via and pad hole, including slot ends, must
+  appear at its position and diameter in the plated or unplated drill file.
+  The readers take units and precision from the file headers and compare
+  within 2 µm (5 µm for drills), so a KiCad upgrade that only changes
+  formatting passes. Output they cannot interpret, such as a new aperture
+  macro, fails with a message naming it: extend the reader in `verify.py`
+  instead of loosening a comparison. `kicad-version.txt` records the KiCad
+  that produced the outputs. Inspect the Gerbers in a viewer for copper,
+  silkscreen, routing and registration. F.svg and mirrored
   B.svg show each side's copper and silkscreen.
 - `bom.csv` and `placement.csv` cover 37 populated references, including
   through-hole connectors. U5 and H1–H4 are footprint-only. `positions.csv`
@@ -53,8 +61,17 @@ expected edits change. Review these workarounds after any upgrade.
 ID, nominal value with tolerance where available, and footprint key.
 Footprint-only records use the land pattern name. `assembly.json` assigns
 board references to these keys. They drive the review BOM and are checked
-against compiler outputs. The framework-specific sources still instantiate
-their own parts. Update both when deliberately changing a part.
+against compiler outputs.
+
+On the Zener board the catalog is also the source: `elec/tools/sync_catalog.py`
+generates `zener/catalog.zen`, which every Zener component loads for its MPN,
+manufacturer, LCSC number and land pattern. The passives are chosen from it
+by value and package. A call site gives the value the circuit needs, such as
+`value="5.1k 5%"`, and the one catalog part within it is used; a tighter
+tolerance is accepted. To change or add a part, edit `parts.json` and run
+`nix run .#zener-build`. The `zener` check fails if `catalog.zen` is out of
+date. The atopile sources in `elec/src/parts` still carry their own copies,
+which the board check compares with the catalog.
 
 `footprints.json` records the reviewed KiCad land patterns, separate from
 assembly and routing. Each ordinary row gives layer, number and pad type

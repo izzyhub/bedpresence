@@ -1,4 +1,9 @@
-"""Ningbo Kangnex WJ127-5.0-02P-14-00A 2-pin 5.0mm screw terminal (LCSC C3703)."""
+"""Ningbo Kangnex WJ127-5.0-02P-14-00A 2-pin 5.0mm screw terminal."""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "WJ127-5.0-02P-14-00A"
+PART = PARTS[MPN]
 
 P1 = io(Net)
 P2 = io(Net)
@@ -6,9 +11,9 @@ P2 = io(Net)
 Component(
     name="WJ127",
     symbol=Symbol(library="WJ127-5.0-2P.kicad_sym"),
-    footprint=File("CONN-TH_2P-P5.00_CPC3703CTR.kicad_mod"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
     prefix="P",
-    part=Part(mpn="WJ127-5.0-02P-14-00A", manufacturer="Ningbo Kangnex Elec"),
-    properties={"LCSC": "C3703"},
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
     pins={"1": P1, "2": P2},
 )

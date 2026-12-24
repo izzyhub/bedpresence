@@ -82,11 +82,16 @@
           };
 
           # `nix run .#zener-build`: build the Zener port and regenerate its
-          # KiCad layout (offline; no Diode account needed).
+          # KiCad layout (offline; no Diode account needed). Regenerates
+          # zener/catalog.zen from elec/catalog/parts.json first.
           zener-build = pkgs.writeShellApplication {
             name = "bedpresence-zener-build";
-            runtimeInputs = [ zener ];
+            runtimeInputs = [
+              zener
+              pkgs.python3
+            ];
             text = ''
+              python3 elec/tools/sync_catalog.py
               cd zener
               pcb build Bedpresence.zen
               exec pcb layout --no-open Bedpresence.zen "$@"
@@ -271,7 +276,9 @@
                 export HOME=$TMPDIR
                 cp -r ${zenerSrc} src
                 chmod -R u+w src
-                cd src/zener
+                cd src
+                python3 elec/tools/sync_catalog.py --check
+                cd zener
                 board=layout/Bedpresence/Bedpresence.kicad_pcb
                 cp $board $TMPDIR/committed.kicad_pcb
                 pcb build --offline Bedpresence.zen

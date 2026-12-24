@@ -1,4 +1,9 @@
-"""Microchip MCP41010-I/SN 10k single digital potentiometer, SPI, SOIC-8 (LCSC C17064)."""
+"""Microchip MCP41010-I/SN 10k single digital potentiometer, SPI, SOIC-8."""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "MCP41010-I/SN"
+PART = PARTS[MPN]
 
 load("@stdlib/interfaces.zen", "Spi")
 
@@ -12,10 +17,10 @@ PW0 = io(Net)
 Component(
     name="MCP41010",
     symbol=Symbol(library="MCP41010-I_SN.kicad_sym"),
-    footprint=File("SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL.kicad_mod"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
     prefix="U",
-    part=Part(mpn="MCP41010-I/SN", manufacturer="Microchip Tech"),
-    properties={"LCSC": "C17064"},
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
     pins={
         "VDD": VDD,
         "VSS": GND,
