@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.tscircuit/
+.tscircuit-build-history/
+# `tsci init` installs an agent skill here; it's not part of the design.
+.claude/
+.agents/
