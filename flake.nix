@@ -182,6 +182,15 @@
               ./ato.yaml
             ];
           };
+          # Everything `ato build` reads.
+          atoSrc = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.unions [
+              ./elec/src
+              ./elec/layout
+              ./ato.yaml
+            ];
+          };
           tsSrc = lib.fileset.toSource {
             root = ./.;
             fileset = lib.fileset.unions [
@@ -199,6 +208,30 @@
             ato --version
             touch $out
           '';
+
+          # Full atopile build, offline: the dependencies are vendored and every
+          # passive is pinned (elec/src/parts), so the part picker is never
+          # called. --frozen fails if the committed PCB is out of date with the
+          # .ato source. The BOM and generated outputs land in $out.
+          ato-build =
+            pkgs.runCommand "bedpresence-ato-build"
+              {
+                nativeBuildInputs = [
+                  p.atopile
+                  p.kicad
+                  pkgs.git
+                ];
+              }
+              ''
+                export HOME=$TMPDIR XDG_CONFIG_HOME=$TMPDIR/config
+                export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
+                cp -r ${atoSrc} work
+                chmod -R u+w work
+                cd work
+                ato build --frozen
+                mkdir -p $out
+                cp -r build/builds/default/. $out/
+              '';
 
           # The raw drc app stays strict. CI accepts only the documented USB1 gaps.
           drc =

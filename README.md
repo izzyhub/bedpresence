@@ -21,7 +21,7 @@ nix develop          # shell with ato, kicad, kicad-cli, kicad-mcp-pro, uv
 # or, with direnv:
 direnv allow
 
-nix run .#build      # ato build (needs network + atopile sign-in, see below)
+nix run .#build      # ato build (offline; updates the PCB from the .ato source)
 nix run .#drc        # KiCad DRC on the committed layout -> build/drc.json
 nix flake check      # offline checks (below)
 ```
@@ -30,6 +30,7 @@ nix flake check      # offline checks (below)
 
 | check           | what                                                                      |
 | --------------- | ------------------------------------------------------------------------- |
+| `ato-build`     | full `ato build --frozen`: fails if the PCB is out of date with the source |
 | `drc`           | Board and manufacturing checks with four documented USB1 exceptions |
 | `layout-tools`  | `elec/tools/*.py` compile and `layout_check.py` / `render_board.py` run   |
 | `atopile-smoke` | the packaged `ato` starts                                                 |
@@ -39,37 +40,34 @@ The flake builds atopile from nixpkgs with `ATOPILE_ZIG_CPU=baseline`. The
 cache.nixos.org binary has its Zig extensions compiled for the builder's CPU
 (AVX-512) and crashes with `SIGILL` on CPUs without it.
 
-### atopile sign-in
+### atopile's cloud services
 
-atopile 0.15 is the last CLI release and is in maintenance mode. Its package
-registry is offline, so `atopile/mounting-holes` is vendored at
-`elec/src/atopile/mounting-holes`. Part picking still works, but it needs a
-sign-in:
+atopile 0.15 is the last CLI release and is in maintenance mode, and this repo
+no longer depends on any of its online services:
 
-```sh
-nix develop -c ato auth login
-```
+- **Packages**: the registry is offline, so `atopile/mounting-holes` is
+  vendored at `elec/src/atopile/mounting-holes` like the other dependencies.
+- **Part picking** now needs an atopile sign-in, so every resistor and
+  capacitor is pinned to the part the picker originally chose. The footprint,
+  symbol and model live in `elec/src/parts/<MPN>/`, and the retypes are at the
+  bottom of `elec/src/bedpresence.ato`. atopile does **not** check a pinned
+  part's value against the design's constraint (and the BOM's Value column
+  shows the constraint), so if you change a value, change the pinned part too.
+- **Layout overrides** made in KiCad get reset by atopile on rebuild if they
+  live on a pad. The solid zone connection on USB1's ground pads is therefore
+  set in the library footprint
+  (`elec/src/parts/Shenzhen_Kinghelm_Elec_KH_TYPE_C_16P`).
 
-For CI, store a session as the `ATOPILE_SESSION` secret (GitHub and Gitea).
-Without that secret, the `build` job is skipped with a warning. To get the
-session JSON, log in with the file backend:
-
-```sh
-PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring nix develop -c ato auth login
-cat ~/.config/atopile/clerk_oauth_session.json
-```
+To pick a *new* part with atopile you'd need `ato auth login`; otherwise add a
+part directory by hand, as above.
 
 ## CI
 
-`.github/workflows/ci.yml` and `.gitea/workflows/ci.yml` do the same work:
-
-- **check**: `nix flake check`, plus the DRC report uploaded as an artifact
-- **build**: `ato build --frozen` (fails if the PCB would change), with
-  `build/` uploaded as an artifact
-
-Gitea ignores `.github/workflows` once `.gitea/workflows` exists. The Gitea
-workflow uses the runner's Nix if it has one, and otherwise installs Nix and
-caches the store with actions/cache.
+`.gitea/workflows/ci.yml` runs on sophie's host Nix runners (`nix-build`):
+`nix flake check`, then uploads the DRC report and the ato build outputs (BOM,
+PCB, pinout) as an artifact. `.github/workflows/ci.yml` does the same on a
+GitHub `ubuntu-latest` runner, for a GitHub mirror. Gitea ignores
+`.github/workflows` once `.gitea/workflows` exists.
 
 ## MCP servers
 
