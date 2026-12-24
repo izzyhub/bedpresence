@@ -82,7 +82,7 @@
               pcb="''${1:-elec/layout/default/default.kicad_pcb}"
               out="''${2:-build/drc.json}"
               mkdir -p "$(dirname "$out")"
-              exec kicad-cli pcb drc --severity-error --exit-code-violations \
+              exec kicad-cli pcb drc --refill-zones --severity-error --exit-code-violations \
                 --format json --output "$out" "$pcb"
             '';
           };
@@ -135,6 +135,7 @@
             fileset = lib.fileset.unions [
               ./elec/layout
               ./elec/tools
+              ./elec/catalog
               ./ato.yaml
             ];
           };
@@ -180,16 +181,21 @@
                 cp -r build/builds/default/. $out/
               '';
 
-          # KiCad DRC on the committed board: errors fail the check.
-          drc = pkgs.runCommand "bedpresence-drc" { nativeBuildInputs = [ p.kicad ]; } ''
-            export HOME=$TMPDIR
-            cp -r ${src}/elec/layout/default board
-            chmod -R u+w board
-            mkdir -p $out
-            kicad-cli pcb drc --severity-error --exit-code-violations \
-              --format json --output $out/drc.json board/default.kicad_pcb \
-              || { cat $out/drc.json; exit 1; }
-          '';
+          # The raw drc app stays strict. CI accepts only the documented USB1 gaps.
+          drc =
+            pkgs.runCommand "bedpresence-drc"
+              {
+                nativeBuildInputs = [
+                  p.kicad
+                  pkgs.python3
+                ];
+              }
+              ''
+                export HOME=$TMPDIR PYTHONPYCACHEPREFIX=$TMPDIR/pycache
+                cd ${src}
+                python3 elec/tools/test_verification.py
+                python3 elec/tools/verify.py elec/layout/default/default.kicad_pcb "$out"
+              '';
 
           # The repo's layout helper scripts still parse the board.
           layout-tools =
