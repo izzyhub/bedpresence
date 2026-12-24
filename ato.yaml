@@ -5,7 +5,5 @@ builds:
     entry: elec/src/bedpresence.ato:Bedpresence
 # Dependencies are vendored directly in elec/src/ and resolve via the
 # compiler's source search path, so no dependency declarations are needed.
-dependencies:
-- type: registry
-  identifier: atopile/mounting-holes
-  release: 0.2.0
+# (atopile/mounting-holes 0.2.0 is vendored at elec/src/atopile/mounting-holes,
+# from github.com/atopile/packages@38e6b64: the package registry is offline.)
