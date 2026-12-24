@@ -12,20 +12,24 @@ Inputs (by extension):
   .net        KiCad s-expression netlist: (net (name ..) (node (ref R1) (pin 1)))
   .json       {"components": {"R1": {"lcsc": "C25744", "footprint": "R0402"}},
                "nets": {"any-name": [["R1", "1"], ["U7", "2"]]}}
-              ("components" is optional; it's the escape hatch for tools whose
-              native output is neither of the above.)
+              (Use "json" to export all component metadata including pad_counts.)
 
 Usage:
   python elec/tools/netlist.py dump [board]            # human-readable dump
   python elec/tools/netlist.py json [board]            # the .json form above
-  python elec/tools/netlist.py compare <ref> <candidate>   # exit 1 on mismatch
+  python elec/tools/netlist.py compare [--strict-singletons] <ref> <candidate>   # exit 1 on mismatch
+PCB comparisons also verify physical pad counts (including unnumbered holes)
+and reject partially wired duplicate numbers. A labelled single pin and a bare
+pin are equivalent unless --strict-singletons is given. JSON from this tool
+retains pad counts. A schematic .net cannot describe physical multiplicity.
 Default board: elec/layout/default/default.kicad_pcb
 """
 
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
+from pathlib import Path
 
 DEFAULT = "elec/layout/default/default.kicad_pcb"
 TOKEN = re.compile(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()]+')
@@ -38,11 +42,15 @@ def parse_sexpr(text):
             stack.append(cur)
             cur = []
         elif tok == ")":
+            if not stack:
+                raise ValueError("unexpected closing parenthesis")
             done, cur = cur, stack.pop()
             cur.append(done)
         else:
             cur.append(tok[1:-1].replace('\\"', '"') if tok.startswith('"') else tok)
-    return cur[0] if len(cur) == 1 else cur
+    if stack or len(cur) != 1:
+        raise ValueError("expected a single balanced KiCad document")
+    return cur[0]
 
 
 def children(node, head):
@@ -54,57 +62,78 @@ def child(node, head):
     return found[0] if found else None
 
 
+def properties(fp):
+    return {p[1].lower(): p[2] for p in children(fp, "property") if len(p) >= 3}
+
+
 def load_kicad_pcb(path):
-    tree = parse_sexpr(open(path, encoding="utf-8").read())
+    return pcb_data(parse_sexpr(Path(path).read_text(encoding="utf-8")))
+
+
+def pcb_data(tree):
     # KiCad <=8 numbers nets in a table; atopile/KiCad 9+ store names on pads.
     netnames = {n[1]: n[2] for n in children(tree, "net") if len(n) >= 3}
     comps, nets = {}, defaultdict(set)
     for fp in children(tree, "footprint"):
-        props = {p[1]: p[2] for p in children(fp, "property") if len(p) >= 3}
-        ref = props.get("Reference")
-        if not ref:
-            continue
+        props = properties(fp)
+        ref = props.get("reference")
+        if not ref or ref in comps:
+            raise ValueError(f"missing or duplicate footprint reference: {ref}")
+        pads = children(fp, "pad")
+        # tscircuit emits standalone paste apertures. Count copper and holes
+        # here, and compare the individual mask/paste apertures in the fab check.
+        physical = [p for p in pads if child(p, "drill") or
+                    any(layer.endswith(".Cu") for layer in child(p, "layers")[1:])]
         comps[ref] = {
             "footprint": fp[1].split(":")[-1],
-            "lcsc": props.get("LCSC", ""),
-            "value": props.get("Value", ""),
+            "lcsc": props.get("lcsc") or props.get("supplier part number", ""),
+            "mpn": props.get("mpn") or props.get("partnumber", ""),
+            "value": props.get("value", ""),
             "atopile_address": props.get("atopile_address", ""),
+            "pad_counts": dict(Counter(p[1] for p in physical)),
         }
-        for pad in children(fp, "pad"):
-            net = child(pad, "net")
-            if not net or len(net) < 2:
-                continue
+        assigned = {}
+        for pad in physical:
+            net = child(pad, "net") or ["net", ""]
             name = net[-1] if len(net) >= 3 else netnames.get(net[1], net[1])
-            if name == "" or name.startswith("unconnected-"):
+            if name == "0" and net[1] == "0":
+                name = ""
+            pin = pad[1]
+            if not pin:
+                if name:
+                    raise ValueError(f"{ref}: unnumbered pad on {name}")
                 continue
-            nets[name].add((ref, str(pad[1])))
+            if assigned.setdefault(pin, name) != name:
+                raise ValueError(f"{ref}.{pin}: inconsistent nets across physical pads")
+            if name:
+                nets[name].add((ref, pin))
     return comps, nets
 
 
 def load_kicad_net(path):
-    tree = parse_sexpr(open(path, encoding="utf-8").read())
+    tree = parse_sexpr(Path(path).read_text(encoding="utf-8"))
     comps, nets = {}, defaultdict(set)
     for comp in children(child(tree, "components") or [], "comp"):
         ref = child(comp, "ref")[1]
-        fields = {f[1][1]: f[2] for f in children(child(comp, "fields") or [], "field")
+        if ref in comps:
+            raise ValueError(f"duplicate schematic reference: {ref}")
+        fields = {f[1][1].lower(): f[2] for f in children(child(comp, "fields") or [], "field")
                   if len(f) >= 3 and isinstance(f[1], list)}
         fpn = child(comp, "footprint")
         comps[ref] = {
             "footprint": fpn[1].split(":")[-1] if fpn else "",
-            "lcsc": fields.get("LCSC", ""),
+            "lcsc": fields.get("lcsc") or fields.get("supplier part number", ""),
             "value": (child(comp, "value") or ["", ""])[1],
         }
     for net in children(child(tree, "nets") or [], "net"):
         name = child(net, "name")[1]
         nodes = {(child(n, "ref")[1], str(child(n, "pin")[1])) for n in children(net, "node")}
-        if name.startswith("unconnected-") and len(nodes) <= 1:
-            continue
         nets[name] |= nodes
     return comps, nets
 
 
 def load_json(path):
-    data = json.load(open(path, encoding="utf-8"))
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
     nets = defaultdict(set)
     for name, nodes in data["nets"].items():
         nets[name] |= {(str(r), str(p)) for r, p in nodes}
@@ -121,14 +150,24 @@ def load(path):
     sys.exit(f"don't know how to read {path}")
 
 
-def partition(nets):
-    """Drop single-pad nets (no connectivity) and return {frozenset(pads): name}."""
-    return {frozenset(p): n for n, p in nets.items() if len(p) > 1}
+def partition(nets, strict=False):
+    """Optionally include single-pad nets. Return {frozenset(pads): name}."""
+    return {frozenset(p): n for n, p in nets.items() if strict or len(p) > 1}
 
 
-def compare(ref_path, cand_path):
+def compare(ref_path, cand_path, strict=False):
+    ref_path, cand_path = str(ref_path), str(cand_path)
     rc, rn = load(ref_path)
     cc, cn = load(cand_path)
+    for comps, nets in [(rc, rn), (cc, cn)]:
+        if not comps:
+            raise ValueError("missing component inventory")
+        seen = set()
+        for name, pads in nets.items():
+            for pad in pads:
+                if pad[0] not in comps or pad in seen:
+                    raise ValueError(f"{name}: unknown reference or multiply assigned pin {pad}")
+                seen.add(pad)
     ok = True
 
     missing = sorted(set(rc) - set(cc))
@@ -145,9 +184,19 @@ def compare(ref_path, cand_path):
             ok = False
             print(f"  {ref}: LCSC {a} (ref) != {b} (candidate)")
         elif a and not b:
+            ok = False
             print(f"  {ref}: candidate has no LCSC (ref {a})")
 
-    rp, cp = partition(rn), partition(cn)
+        for key in ("pad_counts", "mpn"):
+            a, b = rc[ref].get(key), cc[ref].get(key)
+            # TS exports supplier IDs without MPNs. Schematic netlists
+            # have one logical pin regardless of the number of copper pads.
+            comparable = bool(b) if key == "mpn" else not cand_path.endswith(".net")
+            if a and comparable and b != a:
+                ok = False
+                print(f"  {ref}: {key} {a} (ref) != {b} (candidate)")
+
+    rp, cp = partition(rn, strict), partition(cn, strict)
     # Only judge pads of components both sides have, so a missing part shows
     # up once above instead of as a cascade of net diffs.
     common = set(rc) & set(cc)
@@ -155,7 +204,7 @@ def compare(ref_path, cand_path):
         out = {}
         for pads, name in p.items():
             k = frozenset(x for x in pads if x[0] in common)
-            if len(k) > 1:
+            if len(k) > 1 or (strict and k):
                 out[k] = name
         return out
     rp, cp = restrict(rp), restrict(cp)
@@ -198,7 +247,15 @@ def main(argv):
         return 0
     cmd, args = argv[0], argv[1:]
     if cmd == "compare":
-        return 0 if compare(*args[:2]) else 1
+        strict = "--strict-singletons" in args
+        if strict:
+            args.remove("--strict-singletons")
+        if len(args) != 2:
+            sys.exit("compare expects a reference and candidate")
+        try:
+            return 0 if compare(*args, strict=strict) else 1
+        except ValueError as error:
+            sys.exit(str(error))
     comps, nets = load(args[0] if args else DEFAULT)
     if cmd == "json":
         print(json.dumps({"components": comps,
