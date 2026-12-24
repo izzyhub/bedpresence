@@ -11,8 +11,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  # Offline, sandboxed checks: KiCad DRC, layout helper scripts, formatting,
-  # and an atopile smoke test. See `checks` in flake.nix.
+  # Offline, sandboxed checks (see `checks` in flake.nix): the full
+  # `ato build --frozen` (fails if the PCB is out of date with the .ato
+  # source), KiCad DRC, the layout helper scripts, and formatting.
   check:
     runs-on: nix-build
     steps:
@@ -22,7 +23,7 @@ jobs:
       - name: Flake check
         run: nix flake check -L --keep-going
 
-      - name: DRC report
+      - name: Collect reports
         if: always()
         run: |
           mkdir -p reports
@@ -31,6 +32,12 @@ jobs:
             chmod -R u+w reports/board-review
           fi
           nix run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true
+          # The ato build's outputs (BOM, PCB, pinout, power tree); already
+          # built by the flake check, so this is a cache hit.
+          if out=$(nix build --no-link --print-out-paths .#checks.x86_64-linux.ato-build); then
+            cp -rL "$out" reports/ato-build
+            chmod -R u+w reports/ato-build
+          fi
 
       # Best effort: a Gitea without artifact storage skips it.
       - name: Upload reports
@@ -40,47 +47,4 @@ jobs:
         with:
           name: reports
           path: reports
-          retention-days: 14
-
-  # Full atopile build: `--frozen` fails if the PCB would change.
-  build:
-    runs-on: nix-build
-    steps:
-      - name: Check out repository code
-        uses: actions/checkout@v4
-
-      # The runner is a long-lived host user, so keep atopile's config (and the
-      # sign-in session, if any) in a per-run directory instead of its HOME.
-      - name: atopile config dir
-        run: echo "XDG_CONFIG_HOME=$(mktemp -d)" >> "$GITHUB_ENV"
-
-      # Only needed if some part still goes through atopile's (sign-in only)
-      # picker; the passives are pinned in elec/src/parts. ATOPILE_SESSION is
-      # the session JSON from `ato auth login` (see README).
-      - name: Restore atopile sign-in
-        env:
-          ATOPILE_SESSION: ${{ secrets.ATOPILE_SESSION }}
-        run: |
-          if [ -n "$ATOPILE_SESSION" ]; then
-            mkdir -p "$XDG_CONFIG_HOME/atopile"
-            printf '%s' "$ATOPILE_SESSION" > "$XDG_CONFIG_HOME/atopile/clerk_oauth_session.json"
-            chmod 600 "$XDG_CONFIG_HOME/atopile/clerk_oauth_session.json"
-          fi
-
-      - name: ato build
-        env:
-          PYTHON_KEYRING_BACKEND: keyring.backends.null.Keyring # file session only
-        run: nix develop .#ci -c ato build --frozen
-
-      - name: Clean up atopile config dir
-        if: always()
-        run: rm -rf "$XDG_CONFIG_HOME"
-
-      - name: Upload build
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v3
-        with:
-          name: build
-          path: build
           retention-days: 14
