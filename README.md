@@ -3,8 +3,12 @@
 ESP32-S3 bed-presence sensor PCB, designed in [atopile](https://atopile.io)
 (`elec/src/bedpresence.ato`) and laid out in KiCad (`elec/layout/default`).
 
-See [board verification and parts catalog](elec/catalog/README.md) for the
-branch-specific review commands, output files and known USB1 clearances.
+## Board verification
+
+Run `nix build .#checks.x86_64-linux.drc` on x86_64 Linux to generate
+the checked board and manufacturing files in `result/`.
+See the [verification guide](elec/catalog/README.md) for the parts catalog,
+output checks and known USB1 clearance exceptions.
 
 ## Nix
 
