@@ -59,3 +59,6 @@ elec/src/parts/UNI_ROYAL_*/
 # nix build outputs
 result
 result-*
+
+# circuit-synth port: generated KiCad project (python3 circuit-synth/bedpresence.py)
+circuit-synth/kicad/
