@@ -1,0 +1,64 @@
+"""ESP32-S3-WROOM-1 with decoupling, EN pullup/RC and an EN (reset) button.
+
+USB is the native USB-Serial/JTAG on IO19/IO20; JTAG is the dedicated pins
+IO39-IO42. Every other GPIO is passed through as an optional io.
+"""
+
+load("@stdlib/interfaces.zen", "Jtag", "Usb2")
+
+Resistor = Module("../components/Passives/Resistor.zen")
+Capacitor = Module("../components/Passives/Capacitor.zen")
+Wroom = Module("../components/ESP32_S3_WROOM_1/ESP32_S3_WROOM_1.zen")
+Button = Module("../components/SKRPACE010/SKRPACE010.zen")
+
+GPIOS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 35, 36, 37, 38, 45, 46, 47, 48]
+
+V3V3 = io(Power(voltage="3.3V"))
+GND = io(Ground)
+USB = io(Usb2, optional=True)
+JTAG = io(Jtag, optional=True)
+IO = {n: io("IO" + str(n), Net, optional=True) for n in GPIOS}
+
+EN = Net()
+
+Wroom(
+    name="U7",
+    V3V3=V3V3,
+    GND=GND,
+    EN=EN,
+    IO19=USB.D.N,
+    IO20=USB.D.P,
+    IO39=JTAG.TCK,
+    IO40=JTAG.TDO,
+    IO41=JTAG.TDI,
+    IO42=JTAG.TMS,
+    **{"IO" + str(n): IO[n] for n in GPIOS},
+)
+
+CL05B104 = dict(mpn="CL05B104KO5NNNC", manufacturer="Samsung Electro-Mechanics")
+CL21A106 = dict(mpn="CL21A106KAYNNNE", manufacturer="Samsung Electro-Mechanics")
+Capacitor(name="C5", value="100nF 10%", package="0402", P1=V3V3, P2=GND, **CL05B104)
+Capacitor(name="C3", value="10uF 10%", package="0805", P1=V3V3, P2=GND, **CL21A106)
+Capacitor(name="C4", value="10uF 10%", package="0805", P1=V3V3, P2=GND, **CL21A106)
+
+# EN/CHIP_PU: 10k pullup + 1uF gives the power-on-reset delay Espressif
+# recommends and debounces the button.
+Resistor(
+    name="R1",
+    value="10k 1%",
+    package="0402",
+    mpn="0402WGF1002TCE",
+    manufacturer="UNI-ROYAL(Uniroyal Elec)",
+    P1=V3V3,
+    P2=EN,
+)
+Capacitor(
+    name="C14",
+    value="1uF 10%",
+    package="0402",
+    mpn="CL05A105KA5NQNC",
+    manufacturer="Samsung Electro-Mechanics",
+    P1=EN,
+    P2=GND,
+)
+Button(name="SW1", A=EN, B=GND)

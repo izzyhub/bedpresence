@@ -1,0 +1,24 @@
+"""Tag-Connect TC2050-IDC 10-pin legged footprint (no part placed; the cable plugs into the PCB)."""
+
+load("@stdlib/interfaces.zen", "Jtag")
+
+VREF = io(Power)  # target reference voltage for the probe's level shifters
+GND = io(Ground)
+JTAG = io(Jtag)
+
+Component(
+    name="TC2050",
+    symbol=Symbol(library="TC2050-IDC.kicad_sym"),
+    footprint=File("TAG-CONNECT_TC2050-IDC.kicad_mod"),
+    prefix="U",
+    skip_bom=True,
+    pins={
+        "VCC": VREF,
+        "GND": GND,
+        "TMS": JTAG.TMS,
+        "TCK": JTAG.TCK,
+        "TDO": JTAG.TDO,
+        "TDI": JTAG.TDI,
+        "RST": JTAG.TRST,
+    },
+)

@@ -1,0 +1,24 @@
+#pragma experiment("TRAITS")
+
+import Resistor
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+
+# Pinned passive: a Resistor with its part already chosen, so atopile's
+# (sign-in only) picker is never consulted. Footprint, symbol and model are
+# the ones atopile's picker generated for this part.
+component UNI_ROYAL_0402WGF9091TCE_package from Resistor:
+    """9.09kΩ ±1% 0402"""
+
+    trait is_atomic_part<manufacturer="UNI-ROYAL", partnumber="0402WGF9091TCE", footprint="R0402.kicad_mod", symbol="0402WGF9091TCE.kicad_sym", model="R0402_L1.0-W0.5-H0.4.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C11549", manufacturer="UNI-ROYAL", partno="0402WGF9091TCE">
+    trait has_designator_prefix<prefix="R">
+
+    # The part's actual value. atopile 0.15's default solver does NOT check
+    # this against the design's constraint on the instance it's pinned to
+    # (a wrong part builds fine), so keep the retypes in bedpresence.ato in
+    # step with the design values by hand.
+    assert resistance within 9.09kohm +/- 1%
+
+    # Pads: the stdlib leads unnamed[0]/unnamed[1] attach to pads 1/2.

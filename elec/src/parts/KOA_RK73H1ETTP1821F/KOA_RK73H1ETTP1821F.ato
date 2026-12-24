@@ -1,17 +1,24 @@
+#pragma experiment("TRAITS")
+
+import Resistor
 import has_designator_prefix
 import has_part_picked
 import is_atomic_part
-import is_auto_generated
 
-component KOA_RK73H1ETTP1821F_package:
-    # This trait marks this file as auto-generated
-    # If you want to manually change it, remove the trait
-    trait is_auto_generated<system="ato_part", source="easyeda:C2479705", date="2026-12-18T20:33:18.944249+00:00", checksum="5764055ff623093df1a203a843e25e3ac391e95158d92deac8cca90da4ea3a1f">
+# Pinned passive: a Resistor with its part already chosen, so atopile's
+# (sign-in only) picker is never consulted. Footprint, symbol and model are
+# the ones atopile's picker generated for this part.
+component KOA_RK73H1ETTP1821F_package from Resistor:
+    """1.82kΩ ±1% 0402"""
 
     trait is_atomic_part<manufacturer="KOA", partnumber="RK73H1ETTP1821F", footprint="R0402.kicad_mod", symbol="RK73H1ETTP1821F.kicad_sym", model="R0402_L1.0-W0.5-H0.4.step">
     trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C2479705", manufacturer="KOA", partno="RK73H1ETTP1821F">
     trait has_designator_prefix<prefix="R">
 
-    # pins
-    pin 2
-    pin 1
+    # The part's actual value. atopile 0.15's default solver does NOT check
+    # this against the design's constraint on the instance it's pinned to
+    # (a wrong part builds fine), so keep the retypes in bedpresence.ato in
+    # step with the design values by hand.
+    assert resistance within 1.82kohm +/- 1%
+
+    # Pads: the stdlib leads unnamed[0]/unnamed[1] attach to pads 1/2.

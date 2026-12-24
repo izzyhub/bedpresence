@@ -1,0 +1,50 @@
+# Gitea Actions, on sophie's host Nix runners (izzanetics-nix*, labels
+# `nix` / `nix-build`). Gitea ignores .github/workflows once this directory
+# exists.
+name: ci
+
+run-name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # Offline, sandboxed checks (see `checks` in flake.nix): the full
+  # `ato build --frozen` (fails if the PCB is out of date with the .ato
+  # source), KiCad DRC, the layout helper scripts, and formatting.
+  check:
+    runs-on: nix-build
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Flake check
+        run: nix flake check -L --keep-going
+
+      - name: Collect reports
+        if: always()
+        run: |
+          mkdir -p reports
+          if out=$(nix build --no-link --print-out-paths .#checks.x86_64-linux.zener); then
+            cp -rL "$out/review" reports/board-review
+            chmod -R u+w reports/board-review
+          fi
+          nix run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true
+          # The ato build's outputs (BOM, PCB, pinout, power tree); already
+          # built by the flake check, so this is a cache hit.
+          if out=$(nix build --no-link --print-out-paths .#checks.x86_64-linux.ato-build); then
+            cp -rL "$out" reports/ato-build
+            chmod -R u+w reports/ato-build
+          fi
+
+      # Best effort: a Gitea without artifact storage skips it.
+      - name: Upload reports
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v3
+        with:
+          name: reports
+          path: reports
+          retention-days: 14

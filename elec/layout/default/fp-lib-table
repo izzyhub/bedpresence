@@ -80,14 +80,14 @@
 	(lib
 		(name "MountingHole_3_2_M3_Pad_Via")
 		(type "KiCad")
-		(uri "${KIPRJMOD}/../../../.ato/modules/atopile/mounting-holes/parts/MountingHole_3_2_M3_Pad_Via")
+		(uri "${KIPRJMOD}/../../src/atopile/mounting-holes/parts/MountingHole_3_2_M3_Pad_Via")
 		(options "")
 		(descr "atopile: part lib: MountingHole_3_2_M3_Pad_Via")
 	)
 	(lib
 		(name "MountingHole_3_2_M3_Pad")
 		(type "KiCad")
-		(uri "${KIPRJMOD}/../../../.ato/modules/atopile/mounting-holes/parts/MountingHole_3_2_M3_Pad")
+		(uri "${KIPRJMOD}/../../src/atopile/mounting-holes/parts/MountingHole_3_2_M3_Pad")
 		(options "")
 		(descr "atopile: part lib: MountingHole_3_2_M3_Pad")
 	)
@@ -136,7 +136,7 @@
 	(lib
 		(name "Texas_Instruments_TLV75901PDRVR")
 		(type "KiCad")
-		(uri "${KIPRJMOD}/../../../.ato/modules/atopile/ti-tlv75901/parts/Texas_Instruments_TLV75901PDRVR")
+		(uri "${KIPRJMOD}/../../src/atopile/ti-tlv75901/parts/Texas_Instruments_TLV75901PDRVR")
 		(options "")
 		(descr "atopile: part lib: Texas_Instruments_TLV75901PDRVR")
 	)

@@ -1,9 +1,10 @@
 requires-atopile: ^0.15.0
 
-# Upstream registry/components API (*.atopileapi.com) does not resolve.
-# Parts are served by a local stand-in: run `python elec/tools/parts_server.py`
-# in another terminal before `ato build`. Registry packages are installed from
-# a checkout of github.com/atopile/packages at ../atopile-packages.
+# Every part is pinned and every package vendored, so a normal build is offline.
+# This is only used when a new, unpinned Resistor/Capacitor needs picking: the
+# upstream components API (*.atopileapi.com) does not resolve, so run
+# `python elec/tools/parts_server.py` in another terminal, build, then pin the
+# chosen part in elec/src/bedpresence.ato.
 services:
   components:
     url: http://127.0.0.1:8747
@@ -13,10 +14,6 @@ builds:
     entry: elec/src/bedpresence.ato:Bedpresence
 # Dependencies are vendored directly in elec/src/ and resolve via the
 # compiler's source search path, so no dependency declarations are needed.
-dependencies:
-- type: registry
-  identifier: atopile/mounting-holes
-  release: 0.2.0
-- type: file
-  identifier: atopile/ti-tlv75901
-  path: ..\atopile-packages\packages\ti-tlv75901
+# (atopile/mounting-holes 0.2.0 and atopile/ti-tlv75901 0.5.0 are vendored under
+# elec/src/atopile/, from github.com/atopile/packages@38e6b64: the package
+# registry is offline.)
