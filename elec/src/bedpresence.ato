@@ -13,6 +13,14 @@ from "ams1117-33/elec/src/ams1117-33.ato" import AMS111733
 from "parts/Ningbo_Kangnex_Elec_WJ127_5_0_02P_14_00A/Ningbo_Kangnex_Elec_WJ127_5_0_02P_14_00A.ato" import Ningbo_Kangnex_Elec_WJ127_5_0_02P_14_00A_package
 from "MCP41010_minus_I_slash_SN.ato" import DigiPot
 from "atopile/mounting-holes/mounting-holes.ato" import MountingHole_3_2_M3_Pad
+from "parts/UNI_ROYAL_0402WGF1002TCE/UNI_ROYAL_0402WGF1002TCE.ato" import UNI_ROYAL_0402WGF1002TCE_package
+from "parts/UNI_ROYAL_0402WGF5101TCE/UNI_ROYAL_0402WGF5101TCE.ato" import UNI_ROYAL_0402WGF5101TCE_package
+from "parts/UNI_ROYAL_0402WGF1001TCE/UNI_ROYAL_0402WGF1001TCE.ato" import UNI_ROYAL_0402WGF1001TCE_package
+from "parts/UNI_ROYAL_0402WGF4021TCE/UNI_ROYAL_0402WGF4021TCE.ato" import UNI_ROYAL_0402WGF4021TCE_package
+from "parts/Samsung_Electro_Mechanics_CL05B104KO5NNNC/Samsung_Electro_Mechanics_CL05B104KO5NNNC.ato" import Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+from "parts/Samsung_Electro_Mechanics_CL05A105KA5NQNC/Samsung_Electro_Mechanics_CL05A105KA5NQNC.ato" import Samsung_Electro_Mechanics_CL05A105KA5NQNC_package
+from "parts/Samsung_Electro_Mechanics_CL21A106KAYNNNE/Samsung_Electro_Mechanics_CL21A106KAYNNNE.ato" import Samsung_Electro_Mechanics_CL21A106KAYNNNE_package
+from "parts/Samsung_Electro_Mechanics_CL21A226MAQNNNE/Samsung_Electro_Mechanics_CL21A226MAQNNNE.ato" import Samsung_Electro_Mechanics_CL21A226MAQNNNE_package
 import Resistor
 import Capacitor
 
@@ -164,3 +172,37 @@ module Bedpresence:
     MountingHole4 = new MountingHole_3_2_M3_Pad
     MountingHole4.contact ~ gnd;
 
+    # --- Pinned passives ---------------------------------------------------
+    # atopile 0.15's part picker needs an atopile sign-in, so every generic
+    # Resistor/Capacitor (including the ones inside the vendored modules) is
+    # retyped to the exact part the picker chose for the routed board
+    # (elec/src/parts/<MPN>/), and the build never calls the picker.
+    # NOTE: atopile does not check a pinned part's value against the
+    # constraint above it (a 4.02k part pinned to a `1kohm +/- 5%` resistor
+    # builds fine, and the BOM's Value column shows the constraint, not the
+    # part). If you change a value, change the part here too.
+    micro.enable_button.pullup -> UNI_ROYAL_0402WGF1002TCE_package
+    usbc_connector.cc1_res -> UNI_ROYAL_0402WGF5101TCE_package
+    usbc_connector.cc2_res -> UNI_ROYAL_0402WGF5101TCE_package
+    filter_res1 -> UNI_ROYAL_0402WGF1001TCE_package
+    filter_res2 -> UNI_ROYAL_0402WGF1001TCE_package
+    filter_res3 -> UNI_ROYAL_0402WGF1001TCE_package
+    filter_res4 -> UNI_ROYAL_0402WGF1001TCE_package
+    limit_res1 -> UNI_ROYAL_0402WGF4021TCE_package
+    limit_res2 -> UNI_ROYAL_0402WGF4021TCE_package
+    limit_res3 -> UNI_ROYAL_0402WGF4021TCE_package
+    limit_res4 -> UNI_ROYAL_0402WGF4021TCE_package
+    micro.lil_cap -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    digi_pot1.decoupling_cap -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    digi_pot2.decoupling_cap -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    digi_pot3.decoupling_cap -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    digi_pot4.decoupling_cap -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    filter_cap1 -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    filter_cap2 -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    filter_cap3 -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    filter_cap4 -> Samsung_Electro_Mechanics_CL05B104KO5NNNC_package
+    micro.en_cap -> Samsung_Electro_Mechanics_CL05A105KA5NQNC_package
+    ldo.input_cap -> Samsung_Electro_Mechanics_CL21A106KAYNNNE_package
+    micro.big_cap_1 -> Samsung_Electro_Mechanics_CL21A106KAYNNNE_package
+    micro.big_cap_2 -> Samsung_Electro_Mechanics_CL21A106KAYNNNE_package
+    ldo.output_cap -> Samsung_Electro_Mechanics_CL21A226MAQNNNE_package

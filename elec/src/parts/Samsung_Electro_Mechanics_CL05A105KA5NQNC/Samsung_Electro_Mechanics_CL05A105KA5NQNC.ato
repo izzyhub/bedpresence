@@ -1,0 +1,24 @@
+#pragma experiment("TRAITS")
+
+import Capacitor
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+
+# Pinned passive: a Capacitor with its part already chosen, so atopile's
+# (sign-in only) picker is never consulted. Footprint, symbol and model are
+# the ones atopile's picker generated for this part (git 08c0b28).
+component Samsung_Electro_Mechanics_CL05A105KA5NQNC_package from Capacitor:
+    """1µF ±10% 25V X5R 0402"""
+
+    trait is_atomic_part<manufacturer="Samsung Electro-Mechanics", partnumber="CL05A105KA5NQNC", footprint="C0402.kicad_mod", symbol="CL05A105KA5NQNC.kicad_sym", model="C0402_L1.0-W0.5-H0.5.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C52923", manufacturer="Samsung Electro-Mechanics", partno="CL05A105KA5NQNC">
+    trait has_designator_prefix<prefix="C">
+
+    # The part's actual value. atopile 0.15's default solver does NOT check
+    # this against the design's constraint on the instance it's pinned to
+    # (a wrong part builds fine), so keep the retypes in bedpresence.ato in
+    # step with the design values by hand.
+    assert capacitance within 1uF +/- 10%
+
+    # Pads: the stdlib leads unnamed[0]/unnamed[1] attach to pads 1/2.
