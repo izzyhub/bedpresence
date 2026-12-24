@@ -9,7 +9,7 @@ sources (`elec/src`, `ato.yaml`) and the atopile layout (`elec/layout/default`) 
 - **Connectivity matches.** The board has the same 42 parts (same MPNs), the same reference
   designators and the same nets. `netlist.py compare` prints **MATCH**, both on the
   Zener-generated board and on the committed layout.
-- **The hand-routed layout carried over.** A ~110-line script re-keys the atopile `.kicad_pcb`
+- **The hand-routed layout carried over.** A ~100-line script re-keys the atopile `.kicad_pcb`
   to Zener's instance paths. After that, `pcb layout` swaps in the Zener footprints in place
   and keeps every position, track, via and zone. The result has 0 unconnected items and 6 DRC
   errors (the atopile board has 4).
