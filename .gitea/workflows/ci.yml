@@ -27,8 +27,8 @@ jobs:
         if: always()
         run: |
           mkdir -p reports
-          if out=$(nix build --no-link --print-out-paths .#checks.x86_64-linux.drc); then
-            cp -rL "$out" reports/board-review
+          if out=$(nix build --no-link --print-out-paths .#checks.x86_64-linux.zener); then
+            cp -rL "$out/review" reports/board-review
             chmod -R u+w reports/board-review
           fi
           nix run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true

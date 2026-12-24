@@ -1,0 +1,35 @@
+"""USB-C receptacle as a 5V sink: Rd pulldowns on CC1/CC2, USB 2.0 data only."""
+
+load("@stdlib/interfaces.zen", "Usb2")
+
+Resistor = Module("../components/Passives/Resistor.zen")
+Receptacle = Module("../components/KH_TYPE_C_16P/KH_TYPE_C_16P.zen")
+
+VBUS = io(Power(voltage="5V"))
+GND = io(Ground)
+USB = io(Usb2)
+
+CC1 = Net()
+CC2 = Net()
+
+Receptacle(name="USB1", VBUS=VBUS, GND=GND, USB=USB, CC1=CC1, CC2=CC2)
+
+# USB-C Rd must be 5.1k +/-10% (4.59k-5.61k).
+Resistor(
+    name="R2",
+    value="5.1k 1%",
+    package="0402",
+    mpn="0402WGF5101TCE",
+    manufacturer="UNI-ROYAL(Uniroyal Elec)",
+    P1=CC1,
+    P2=GND,
+)
+Resistor(
+    name="R3",
+    value="5.1k 1%",
+    package="0402",
+    mpn="0402WGF5101TCE",
+    manufacturer="UNI-ROYAL(Uniroyal Elec)",
+    P1=CC2,
+    P2=GND,
+)

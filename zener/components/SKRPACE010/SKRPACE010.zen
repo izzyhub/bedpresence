@@ -1,0 +1,14 @@
+"""ALPS Alpine SKRPACE010 4.2x3.2mm SMD tactile switch (LCSC C139797)."""
+
+A = io(Net)  # pins 1+2
+B = io(Net)  # pins 3+4
+
+Component(
+    name="SKRPACE010",
+    symbol=Symbol(library="SKRPACE010.kicad_sym"),
+    footprint=File("KEY-SMD_4P-L4.2-W3.2-P2.20-LS4.6.kicad_mod"),
+    prefix="SW",
+    part=Part(mpn="SKRPACE010", manufacturer="ALPSALPINE"),
+    properties={"LCSC": "C139797"},
+    pins={"1": A, "2": A, "3": B, "4": B},
+)

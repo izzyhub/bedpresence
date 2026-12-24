@@ -1,0 +1,29 @@
+"""Microchip MCP41010-I/SN 10k single digital potentiometer, SPI, SOIC-8 (LCSC C17064)."""
+
+load("@stdlib/interfaces.zen", "Spi")
+
+VDD = io(Power(voltage="2.7V to 5.5V"))
+GND = io(Ground)
+SPI = io(Spi)  # MISO unused: the MCP41010 has no SO pin
+PA0 = io(Net)
+PB0 = io(Net)
+PW0 = io(Net)
+
+Component(
+    name="MCP41010",
+    symbol=Symbol(library="MCP41010-I_SN.kicad_sym"),
+    footprint=File("SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL.kicad_mod"),
+    prefix="U",
+    part=Part(mpn="MCP41010-I/SN", manufacturer="Microchip Tech"),
+    properties={"LCSC": "C17064"},
+    pins={
+        "VDD": VDD,
+        "VSS": GND,
+        "~{CS}": SPI.CS,
+        "SCK": SPI.CLK,
+        "SI": SPI.MOSI,
+        "PA0": PA0,
+        "PB0": PB0,
+        "PW0": PW0,
+    },
+)

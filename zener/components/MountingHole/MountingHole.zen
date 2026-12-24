@@ -1,0 +1,13 @@
+"""M3 mounting hole with plated pad (KiCad MountingHole_3.2mm_M3_Pad geometry)."""
+
+P1 = io(Net)
+
+Component(
+    name="MH",
+    symbol=Symbol(library="MountingHole_3.2_M3_Pad.kicad_sym"),
+    footprint=File("MountingHole_3.2_M3_Pad.kicad_mod"),
+    prefix="H",
+    skip_bom=True,
+    skip_pos=True,
+    pins={"contact": P1},
+)

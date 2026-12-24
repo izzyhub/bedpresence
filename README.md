@@ -5,8 +5,8 @@ ESP32-S3 bed-presence sensor PCB, designed in [atopile](https://atopile.io)
 
 ## Board verification
 
-Run `nix build .#checks.x86_64-linux.drc` on x86_64 Linux to generate
-the checked board and manufacturing files in `result/`.
+Run `nix build .#checks.x86_64-linux.zener` on x86_64 Linux to generate
+the checked board and manufacturing files in `result/review/`.
 See the [verification guide](elec/catalog/README.md) for the parts catalog,
 output checks and known USB1 clearance exceptions.
 
@@ -23,6 +23,7 @@ direnv allow
 
 nix run .#build      # ato build (offline; updates the PCB from the .ato source)
 nix run .#drc        # KiCad DRC on the committed layout -> build/drc.json
+nix run .#zener-build  # build the Zener port in zener/ (offline, no account)
 nix flake check      # offline checks (below)
 ```
 
@@ -35,6 +36,7 @@ nix flake check      # offline checks (below)
 | `layout-tools`  | `elec/tools/*.py` compile and `layout_check.py` / `render_board.py` run   |
 | `atopile-smoke` | the packaged `ato` starts                                                 |
 | `formatting`    | `nixfmt --check flake.nix`                                                |
+| `zener`         | the Zener port (`zener/`) builds, its layout is in sync, netlist matches  |
 
 The flake builds atopile from nixpkgs with `ATOPILE_ZIG_CPU=baseline`. The
 cache.nixos.org binary has its Zig extensions compiled for the builder's CPU

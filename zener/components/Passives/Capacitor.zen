@@ -1,0 +1,30 @@
+"""Use the original land patterns and preserve supplier identity."""
+
+load("@stdlib/units.zen", "Capacitance", "Voltage")
+load("@stdlib/generics/_tables.zen", "format_value")
+
+package = config(str)
+value = config(Capacitance)
+mpn = config(str)
+manufacturer = config(str)
+voltage = config(Voltage, optional=True)
+P1 = io(Net)
+P2 = io(Net)
+
+lcsc = {
+    "CL21A106KAYNNNE": "C15850",
+    "CL05B104KO5NNNC": "C1525",
+    "CL21A226MAQNNNE": "C45783",
+    "CL05A105KA5NQNC": "C52923",
+}
+
+Component(
+    name="C",
+    prefix="C",
+    type="capacitor",
+    part=Part(mpn=mpn, manufacturer=manufacturer),
+    symbol=Symbol("@stdlib/kicad-symbols/Device.kicad_symdir/C_Small.kicad_sym"),
+    footprint=File("C" + package + ".kicad_mod"),
+    pins={"1": P1, "2": P2},
+    properties={"LCSC": lcsc[mpn], "value": format_value(value, voltage), "package": package, "capacitance": value},
+)

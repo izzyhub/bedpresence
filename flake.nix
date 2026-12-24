@@ -1,10 +1,21 @@
 {
   description = "bedpresence: ESP32-S3 bed-presence sensor PCB (atopile + KiCad)";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Zener's compiler pins Rust 1.100; nixpkgs is still on 1.99.
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
   outputs =
-    { self, nixpkgs }:
+    {
+      self,
+      nixpkgs,
+      rust-overlay,
+    }:
     let
       inherit (nixpkgs) lib;
       systems = [
@@ -60,6 +71,28 @@
             '';
           };
 
+          # Zener (diodeinc/pcb) compiler, for the port in zener/.
+          rust = (rust-overlay.lib.mkRustBin { } pkgs).stable."1.100.0".minimal;
+          zener = pkgs.callPackage ./nix/pcbc.nix {
+            inherit kicad;
+            rustPlatform = pkgs.makeRustPlatform {
+              cargo = rust;
+              rustc = rust;
+            };
+          };
+
+          # `nix run .#zener-build`: build the Zener port and regenerate its
+          # KiCad layout (offline; no Diode account needed).
+          zener-build = pkgs.writeShellApplication {
+            name = "bedpresence-zener-build";
+            runtimeInputs = [ zener ];
+            text = ''
+              cd zener
+              pcb build Bedpresence.zen
+              exec pcb layout --no-open Bedpresence.zen "$@"
+            '';
+          };
+
           # `nix run .#build`: full atopile build (needs network for the part
           # picker and package registry, so it can't be a sandboxed check).
           build = pkgs.writeShellApplication {
@@ -94,6 +127,8 @@
             kicad-mcp-pro
             build
             drc
+            zener
+            zener-build
             ;
         };
     in
@@ -122,6 +157,8 @@
           drc = app p.drc "Run KiCad DRC on the committed layout";
           ato = app p.atopile "atopile CLI";
           kicad-mcp-pro = app p.kicad-mcp-pro "KiCad MCP Pro server (stdio)";
+          pcb = app p.zener "Zener compiler (pcbc)";
+          zener-build = app p.zener-build "Build the Zener port and its KiCad layout";
         }
       );
 
@@ -146,6 +183,15 @@
               ./elec/src
               ./elec/layout
               ./ato.yaml
+            ];
+          };
+          zenerSrc = lib.fileset.toSource {
+            root = ./.;
+            fileset = lib.fileset.unions [
+              ./elec/layout
+              ./elec/tools
+              ./elec/catalog
+              ./zener
             ];
           };
         in
@@ -210,6 +256,38 @@
                 cat $out/layout_check.txt
               '';
 
+          # The Zener port builds offline, its committed layout is in sync with
+          # the source, and it is connected exactly like the atopile board.
+          zener =
+            pkgs.runCommand "bedpresence-zener"
+              {
+                nativeBuildInputs = [
+                  p.zener
+                  p.kicad
+                  pkgs.python3
+                ];
+              }
+              ''
+                export HOME=$TMPDIR
+                cp -r ${zenerSrc} src
+                chmod -R u+w src
+                cd src/zener
+                board=layout/Bedpresence/Bedpresence.kicad_pcb
+                cp $board $TMPDIR/committed.kicad_pcb
+                pcb build --offline Bedpresence.zen
+                pcb layout --offline --no-open Bedpresence.zen
+                cmp $board $TMPDIR/committed.kicad_pcb \
+                  || { echo "zener/$board is out of sync: run nix run .#zener-build"; exit 1; }
+                mkdir -p $out
+                cd ..
+                python3 elec/tools/netlist.py compare elec/layout/default/default.kicad_pcb \
+                  zener/$board > $out/compare.txt \
+                  || { cat $out/compare.txt; exit 1; }
+                tail -3 $out/compare.txt
+                python3 elec/tools/verify.py zener/$board $out/review
+                cp $out/review/drc.json $out/drc.json
+              '';
+
           formatting = pkgs.runCommand "nixfmt-check" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             nixfmt --check ${./flake.nix}
             touch $out
@@ -234,6 +312,7 @@
               pkgs.python3
               pkgs.git
               pkgs.nixfmt
+              p.zener
             ];
           };
 

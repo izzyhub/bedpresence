@@ -1,0 +1,12 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "workspace_components_AMS1117_3_3") (type "KiCad") (uri "${KIPRJMOD}/../../components/AMS1117_3_3") (options "") (descr ""))
+  (lib (name "workspace_components_ESP32_S3_WROOM_1") (type "KiCad") (uri "${KIPRJMOD}/../../components/ESP32_S3_WROOM_1") (options "") (descr ""))
+  (lib (name "workspace_components_KH_TYPE_C_16P") (type "KiCad") (uri "${KIPRJMOD}/../../components/KH_TYPE_C_16P") (options "") (descr ""))
+  (lib (name "workspace_components_MCP41010") (type "KiCad") (uri "${KIPRJMOD}/../../components/MCP41010") (options "") (descr ""))
+  (lib (name "workspace_components_MountingHole") (type "KiCad") (uri "${KIPRJMOD}/../../components/MountingHole") (options "") (descr ""))
+  (lib (name "workspace_components_Passives") (type "KiCad") (uri "${KIPRJMOD}/../../components/Passives") (options "") (descr ""))
+  (lib (name "workspace_components_SKRPACE010") (type "KiCad") (uri "${KIPRJMOD}/../../components/SKRPACE010") (options "") (descr ""))
+  (lib (name "workspace_components_TC2050") (type "KiCad") (uri "${KIPRJMOD}/../../components/TC2050") (options "") (descr ""))
+  (lib (name "workspace_components_WJ127_5_0_02P") (type "KiCad") (uri "${KIPRJMOD}/../../components/WJ127_5_0_02P") (options "") (descr ""))
+)
