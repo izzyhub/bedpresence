@@ -9,7 +9,7 @@ from collections import namedtuple
 
 from circuit_synth import Net, circuit
 
-from parts import (C, R, ams1117_3v3, esp32_s3_wroom_1, mcp41010,
+from parts import (C, R, ams1117_3v3, pwr_flag, esp32_s3_wroom_1, mcp41010,
                    mounting_hole_m3, screw_terminal_2p, tactile_switch, tc2050,
                    usb_c_receptacle)
 
@@ -48,6 +48,11 @@ def ldo_3v3(vin, vout, gnd):
         c = C(ref, value)
         c[1] += rail
         c[2] += gnd
+    # The regulator's pins are untyped (passive), so tell ERC these rails
+    # are driven. (Must live in a sub-sheet: any part on the root sheet
+    # makes circuit-synth split the nets between sibling sheets, #623.)
+    pwr_flag("#FLG01")[1] += vout
+    pwr_flag("#FLG02")[1] += gnd
 
 
 @circuit(name="esp32_s3")

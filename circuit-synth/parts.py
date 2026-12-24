@@ -105,3 +105,8 @@ def tc2050(ref):
 
 def mounting_hole_m3(ref):
     return _part("Mechanical:MountingHole_Pad", ref, "M3", "MountingHole_3.2_M3_Pad")
+
+
+def pwr_flag(ref):
+    """ERC marker: this net is driven (the LDO's pins are passive)."""
+    return Component(symbol="power:PWR_FLAG", ref=ref)

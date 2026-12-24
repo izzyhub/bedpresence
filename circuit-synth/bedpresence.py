@@ -80,7 +80,8 @@ def write_lib_tables(project):
     tables = {
         "sym": {"bedpresence": f"{lib}/bedpresence.kicad_sym",
                 "Device": "${KICAD10_SYMBOL_DIR}/Device.kicad_sym",
-                "Mechanical": "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym"},
+                "Mechanical": "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym",
+                "power": "${KICAD10_SYMBOL_DIR}/power.kicad_sym"},
         "fp": {"bedpresence": f"{lib}/bedpresence.pretty"},
     }
     for kind, libs in tables.items():
