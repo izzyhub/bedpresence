@@ -16,6 +16,7 @@ direnv allow
 
 nix run .#build      # ato build (needs network + atopile sign-in, see below)
 nix run .#drc        # KiCad DRC on the committed layout -> build/drc.json
+nix run .#zener-build  # build the Zener port in zener/ (offline, no account)
 nix flake check      # offline checks (below)
 ```
 
@@ -27,6 +28,7 @@ nix flake check      # offline checks (below)
 | `layout-tools`  | `elec/tools/*.py` compile and `layout_check.py` / `render_board.py` run   |
 | `atopile-smoke` | the packaged `ato` starts                                                 |
 | `formatting`    | `nixfmt --check flake.nix`                                                |
+| `zener`         | the Zener port (`zener/`) builds, its layout is in sync, netlist matches  |
 
 The flake builds atopile from nixpkgs with `ATOPILE_ZIG_CPU=baseline`. The
 cache.nixos.org binary has its Zig extensions compiled for the builder's CPU
