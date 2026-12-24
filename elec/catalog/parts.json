@@ -1,0 +1,100 @@
+{
+  "0402WGF1001TCE": {
+    "footprint": "R0402",
+    "lcsc": "C11702",
+    "manufacturer": "UNI-ROYAL",
+    "value": "1kΩ ±1%"
+  },
+  "0402WGF1002TCE": {
+    "footprint": "R0402",
+    "lcsc": "C25744",
+    "manufacturer": "UNI-ROYAL",
+    "value": "10kΩ ±1%"
+  },
+  "0402WGF4021TCE": {
+    "footprint": "R0402",
+    "lcsc": "C43251",
+    "manufacturer": "UNI-ROYAL",
+    "value": "4.02kΩ ±1%"
+  },
+  "0402WGF5101TCE": {
+    "footprint": "R0402",
+    "lcsc": "C25905",
+    "manufacturer": "UNI-ROYAL",
+    "value": "5.1kΩ ±1%"
+  },
+  "AMS1117-3.3": {
+    "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+    "lcsc": "C6186",
+    "manufacturer": "Advanced Monolithic Systems",
+    "value": ""
+  },
+  "CL05A105KA5NQNC": {
+    "footprint": "C0402",
+    "lcsc": "C52923",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "value": "1µF ±10%"
+  },
+  "CL05B104KO5NNNC": {
+    "footprint": "C0402",
+    "lcsc": "C1525",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "value": "100nF ±10%"
+  },
+  "CL21A106KAYNNNE": {
+    "footprint": "C0805",
+    "lcsc": "C15850",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "value": "10µF ±10%"
+  },
+  "CL21A226MAQNNNE": {
+    "footprint": "C0805",
+    "lcsc": "C45783",
+    "manufacturer": "Samsung Electro-Mechanics",
+    "value": "22µF ±20%"
+  },
+  "ESP32-S3-WROOM-1-N16R2": {
+    "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
+    "lcsc": "C2913205",
+    "manufacturer": "Espressif Systems",
+    "value": ""
+  },
+  "KH-TYPE-C-16P": {
+    "footprint": "USB-C-SMD_KH-TYPE-C-16P",
+    "lcsc": "C709357",
+    "manufacturer": "Shenzhen Kinghelm Elec",
+    "value": ""
+  },
+  "MCP41010-I/SN": {
+    "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+    "lcsc": "C17064",
+    "manufacturer": "Microchip Tech",
+    "value": ""
+  },
+  "MountingHole_3.2_M3_Pad": {
+    "footprint": "MountingHole_3.2_M3_Pad",
+    "footprint_only": true,
+    "lcsc": "",
+    "manufacturer": "",
+    "value": ""
+  },
+  "SKRPACE010": {
+    "footprint": "KEY-SMD_4P-L4.2-W3.2-P2.20-LS4.6",
+    "lcsc": "C139797",
+    "manufacturer": "ALPSALPINE",
+    "value": ""
+  },
+  "TAG-CONNECT_TC2050-IDC": {
+    "footprint": "TAG-CONNECT_TC2050-IDC",
+    "footprint_only": true,
+    "lcsc": "",
+    "manufacturer": "",
+    "value": ""
+  },
+  "WJ127-5.0-02P-14-00A": {
+    "footprint": "CONN-TH_2P-P5.00_CPC3703CTR",
+    "lcsc": "C3703",
+    "manufacturer": "Ningbo Kangnex Elec",
+    "value": ""
+  }
+}
