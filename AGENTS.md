@@ -1,4 +1,14 @@
-# CLAUDE.md
+# AGENTS.md
+
+## Board verification
+
+The board entry point on this branch is `tscircuit/index.circuit.tsx`.
+For PCB or parts changes, follow the [verification guide](elec/catalog/README.md).
+On x86_64 Linux, run `nix build .#checks.x86_64-linux.tscircuit-layout` from the repository
+root and review `result/review/drc.json` and the manufacturing files.
+The guide documents the four known USB1 clearance exceptions.
+
+## Atopile reference
 
 ato is a declarative DSL to design electronics (PCBs) with.
 It is part of the atopile project.
