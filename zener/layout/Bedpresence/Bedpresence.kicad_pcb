@@ -206,22 +206,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "09783f0c-4e74-4d23-946e-27bbe9bc9463")
+			(uuid "2ffb4f82-1ee8-413f-8d11-eb279739d79c")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C15850"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "24e3925b-ef37-4eab-858b-0e074642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -234,150 +222,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.999999985098837e-06, \"max\": 1.1000000014901161e-05}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "04dcca7a-8fda-4186-95e0-bdcc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 25.0, \"max\": 25.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "54acf58b-b4f7-4c3d-ab25-53c14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X5R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4107a31a-f92e-4c2b-a07d-aeb84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL21A106KAYNNNE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "776f36c0-7c41-40bd-8d70-01714642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "10µF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f41dfe3f-a12f-47da-b782-dab94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "25V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "275e67fb-70e7-41b0-9ed8-fa894642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X5R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d7ab22e5-927a-47d5-958a-c17b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "micro.big_cap_1"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "58eefcff-37d3-4fae-8d72-84094642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\esp32-s3\\elec\\layout\\default\\default.kicad_pcb:big_cap_1]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "15224d66-627f-4046-b530-89354642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C15850"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a33a0d2b-76e7-48ce-bd08-b1624642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0805"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e78b2aba-ba8f-4722-9bb9-a2d24642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "92d4c675-ac7f-b4b7-b381-ab9f63b02169"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1dc54d5a-6884-4cb5-b62c-df4c4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -614,22 +458,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e7483298-6484-45bb-be3c-b2dc357a7d5c")
+			(uuid "3a07bc92-cdbf-4d62-abc6-e45df563179a")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "559c4f08-f886-4837-b51e-5ad54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -638,126 +470,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "90ab1ee3-dda7-48a9-979c-9ea94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8aedf392-5196-4319-ad79-4ad34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1c816faf-0199-41e8-b2c9-f8994642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 990.0000002235174, \"max\": 1009.9999997764826}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "98fe067c-d509-4e02-a577-d0834642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF1001TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bad57f80-ffda-4b66-ad2d-8b164642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "1kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "3e754152-24d4-4f60-a0b5-b3724642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e30ba9cf-8543-475f-aa01-4a4d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0448e512-0786-4d26-9269-11f14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_res1"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "417e15d8-ca7f-4fd3-a647-db9c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1cf94a38-72e5-4441-80e6-99794642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "daacd0b1-cd95-48fc-ad0d-e8394642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -971,22 +683,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "199ed018-c796-4a6b-aa56-575a069dd97f")
+			(uuid "b320b350-d14f-4bf7-b3ab-2e72a56343f9")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C2913205"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fc94dc93-7798-48a0-9f7b-03994642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -999,66 +699,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "ESP32-S3-WROOM-1-N16R2"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4a3b3265-9930-4306-9e16-ae464642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "micro.ic"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "46ea342a-9a7e-4797-a56c-b18b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\esp32-s3\\elec\\layout\\default\\default.kicad_pcb:ic]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c0883101-46fd-42d7-a7b3-f7a74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C2913205"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "53c5f185-6b99-427d-9b73-2b374642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "2c33b7d2-c164-9fc6-57eb-b3aea627c7a7"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "aa8bb8c2-cd97-4447-a725-13844642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -1765,22 +1405,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "dfff3801-c222-4d1b-8866-64a409790295")
+			(uuid "f3f9b115-7f5b-4cdb-848f-ee80bf8afe97")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "459b3ce7-eb1f-4335-83f8-3c7e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -1789,126 +1417,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "59428ea6-49d9-4c59-b072-c6f14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1837672f-4700-4e0f-988b-cd184642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a40cfcd1-f94f-418a-a62b-655d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "12e67aca-1681-43c7-bc3e-e1474642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a0a326de-b7db-40c1-a81d-2f934642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "11b543bc-2760-4434-8cc2-5b8d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4f360b96-8a9b-4687-9748-64c44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4d394681-f4d6-4127-8798-44a94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_cap2"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a17a39f4-c40c-4a84-908a-72344642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "16a2fef5-aab5-4a40-9f65-94624642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "26380bb8-cdd7-4a62-957b-e0fc4642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -2137,22 +1645,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "db3a9edd-ef6c-4ed9-a9f3-4a3f19cc2231")
+			(uuid "f7e31aea-4c68-41ca-9feb-891c9f818f00")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ff5bb50f-541b-4769-b53e-fbfa4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -2161,126 +1657,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "6db625b5-987c-4e2b-8f68-53a04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "18b22f68-9562-4ca6-982a-73a14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8392c5b7-a7e3-4437-a556-3cf84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "2077774e-084c-47bb-8d14-fdd74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7d37d141-b7fe-41d0-83b6-6a474642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d3398f8b-e477-4505-8cd5-5d174642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f86e205c-4280-40a7-8f45-2a904642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "74525226-39ef-401b-87de-b43b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot1.decoupling_cap"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "3ec5401b-e118-4fe0-a4d1-2abd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "df4b0003-0b1b-49f0-8c91-9c284642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0d329cb4-0994-44a0-b33c-5e844642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -2520,22 +1896,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "42d02c93-114c-4d89-95e1-edc9da5ab296")
+			(uuid "3c489c17-a623-4bf9-b1d1-a52c15fc0bb9")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C15850"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "be98a68a-a5b0-44d3-9a65-17644642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -2548,150 +1912,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.999999985098837e-06, \"max\": 1.1000000014901161e-05}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "528a39a4-4fc3-4e04-a203-04494642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 25.0, \"max\": 25.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8781174c-db49-4104-8564-4b1b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X5R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "85ce5385-8cc4-4e4a-88c4-91be4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL21A106KAYNNNE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bf1bed31-112d-4ec5-b77c-08a04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "10µF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5b6e5f2d-2cea-4df0-9b3c-74724642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "25V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c9e295dc-1fb6-4035-9f97-65064642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X5R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ee2d7bd5-9fe5-4a02-8c62-3f774642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "ldo.input_cap"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "2e109eab-2c30-44d0-be3d-9c5f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\ams1117-33\\elec\\layout\\default\\default.kicad_pcb:input_cap]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "37a7cb04-316d-4ced-94b6-1fdc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C15850"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ec81864d-23c7-47ff-99b8-97674642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0805"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1e50be61-6946-4073-9849-5fca4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "92d4c675-ac7f-b4b7-b381-ab9f63b02169"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "84d7d595-3c9b-48bf-aa04-c2994642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -2928,22 +2148,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b9c5bf4f-50f8-4e98-8248-ac14ebd0c916")
+			(uuid "31582601-074e-4d8e-896b-019d32374c27")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fd2815ea-03a0-45d1-8e48-58484642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -2952,126 +2160,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "f6280cf9-54ef-4e84-9214-e5b34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d4055e48-87fa-4c9d-a02c-a1924642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cabf41ac-da8e-4869-b53f-34a44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "66158cf3-4e8b-4b4a-89a9-4d904642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b9d5056f-cda4-42dd-ac50-c7984642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "867ea046-1dbd-4734-a791-35a54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7ef9fa7c-4618-4ef5-84ba-e0764642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b2bb5e91-6c33-4fa0-a749-b7954642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_cap4"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "96edd55a-d3ba-4baa-b1f2-6af34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bb73c281-08c0-4cdf-a9ed-8a714642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1d6cc65a-e90e-4761-aed6-29d94642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -3300,22 +2388,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3b166858-4525-4402-bd9a-2e6645aa9171")
+			(uuid "4e86073d-a100-4d60-92b5-3a6a9f25946b")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C43251"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "20900dbf-56a6-4c10-8e42-4f184642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -3324,126 +2400,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "51ca8309-a3ea-4986-8279-7af54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ae183256-fe03-4b29-91f5-608c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8b43d119-e12e-4c04-a4dc-9e534642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 3979.8000008985396, \"max\": 4060.1999991014595}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "05b9f8d7-4361-4897-98ed-e4764642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF4021TCE"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "692c8086-109d-477b-b6de-d7bc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "4.02kΩ ±1%"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "89705177-e112-4885-ade9-40b94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "501a325e-e148-4813-a0df-70de4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8841efd6-35af-42e6-bc10-807b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "limit_res2"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "3e50e2aa-0992-459b-82f7-ac134642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C43251"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5c6af4fa-03a3-40e5-b654-b0c34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "257f9891-c5df-42f3-a6b7-22bf4642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -3671,22 +2627,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "340128b7-80c8-4351-b45f-a1b61896fa8c")
+			(uuid "72f10688-c44c-4e66-b9cc-383e06797792")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C25744"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "618d8fe2-340d-4c92-9321-7a254642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -3699,150 +2643,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c2399ad7-f1a9-4693-9e73-6a9b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d994ef31-1101-4096-8009-d2324642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 9900.000002235174, \"max\": 10099.999997764826}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "202791d3-a362-4682-ba90-de904642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF1002TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fee1269e-cf22-4b8f-b630-d1d14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "10kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "391310bb-ed12-46fa-a73c-4c2d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5c823c35-2a8c-4617-b5d8-e8b84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "04cff36a-44ca-45ac-a6d7-feaf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "micro.enable_button.pullup"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "53443abb-abf4-4d9f-a0b4-4bfa4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\esp32-s3\\elec\\layout\\default\\default.kicad_pcb:enable_button.pullup]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "72521806-8f0b-4366-ac12-f2e34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C25744"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f4d46222-8e6f-496e-80d6-270a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f5a3a48a-d39c-40a9-abe9-5b9b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "d6fbd0f2-00c7-0254-466e-9f8602c54f59"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cf7d67f5-770d-40a8-8bc4-db4d4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -4052,22 +2852,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b315c266-fa63-46f5-bda4-71869395a93e")
+			(uuid "65cd48fa-8656-4449-a4b8-d4d2e60df572")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "457dc7e8-c318-4182-88e2-3f564642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -4080,54 +2868,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "WJ127-5.0-02P-14-00A"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "07e91f3c-fc94-49d9-8c48-68c74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "connector4"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "11a83340-699a-4566-ba97-026e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fee16c00-378b-4835-9a7e-a80a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "bdd6b9a3-4529-f20f-821c-27dc81385498"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4ea1b33a-1d86-4654-891c-f1904642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -4411,22 +3151,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f4ee2334-b4d2-4551-8fec-fcde480241c1")
+			(uuid "00025ac9-d8d7-472b-82fa-2092e23798c8")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "48ba634a-2644-4fd3-b140-4f5c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -4435,126 +3163,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "3730de5d-4851-4ab2-86ca-b8ca4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "91f8719a-6c59-446c-857b-37334642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0f4fa496-ac4c-452d-bc1f-0de04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d0a713de-5d9c-426e-b6ed-5da64642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6a13e7af-3869-41d0-b3a7-22464642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7c02cc1f-6ad2-492f-87e5-701a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "16d4ee70-8659-4d66-a7d1-6a924642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9e477b6b-d68f-47a7-bdec-0cb24642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot2.decoupling_cap"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ddbe1d6e-ed7f-411e-935d-26434642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "92557eee-bc60-4602-a0ad-5e824642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cce1197c-ef83-4543-9a95-0da44642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -4780,22 +3388,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8d15e52a-01c3-44ff-9329-7f4c454657db")
+			(uuid "f69e8d82-af79-47d6-8b7a-244c40fd17be")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0b4bee34-6786-496a-98ca-27e74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -4808,54 +3404,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "WJ127-5.0-02P-14-00A"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "45812e97-c743-4606-8f7e-13664642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "connector1"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cfcf014f-7625-499f-9d61-a6664642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "984e8063-a20d-42fb-b5e5-4be74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "bdd6b9a3-4529-f20f-821c-27dc81385498"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bee6d1b6-78a0-4451-8309-80c84642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -5123,22 +3671,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f6cc8047-aa18-49c0-b759-3105f9cbbfc2")
+			(uuid "b9f953fb-1abc-4749-adad-a51d9db1edd8")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9c67bd36-6fe0-46b5-b483-5c9b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -5151,54 +3687,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "MCP41010-I/SN"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ce3444fc-6c0a-4b8d-ba76-43604642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot2.pot"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "298408c5-ab40-48d2-81c7-cf034642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0b58eebc-8137-42e2-a3ed-bd8a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "9dc4c415-1e33-a956-9466-e23780e755b7"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1c0938a8-3d33-420a-98fb-d4cc4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -5580,22 +4068,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "668112ab-7671-4c5e-b20d-9969d6373db5")
+			(uuid "a41d3823-bbdc-4d5b-9b7f-a0cbe6017853")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C43251"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "938c10f8-f895-4d27-81a9-9cf34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -5604,126 +4080,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "31ac0fa4-2ea1-465f-8e9f-d9024642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "742a354d-d99f-440f-bde8-6c884642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a0ba635c-856b-461a-8e83-ebaa4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 3979.8000008985396, \"max\": 4060.1999991014595}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "44fb0b0c-dd80-4a46-81c5-5c5d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF4021TCE"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f9693cf0-29ea-495a-9f3c-04b24642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "4.02kΩ ±1%"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e9ff1a7c-0002-4157-b7b4-37dc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "10dd6554-2396-469c-b5d7-d6144642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8fdfe722-2e61-4cb9-865b-6ff54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "limit_res3"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f88122d9-d221-4932-8f05-1d044642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C43251"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "2baa7267-efaa-4581-b9cd-0a554642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "88d6dbeb-19fd-4758-8364-7e494642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -5937,34 +4293,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3801b898-ddc0-4e8c-a3e4-b279e89b1dfb")
+			(uuid "ec26fcb1-a1e1-4bd9-bb65-8386cf7c4534")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "atopile_address" "jtag_connector"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "aa356033-8c00-4933-b844-6bcc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "c284ef4c-0829-0d1e-6229-4127df1a219d"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c4da486b-08c1-4eae-9ea3-aa2d4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -6171,22 +4503,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b658e521-c664-4d58-b0b0-9c16d9043097")
+			(uuid "13053be0-812a-4073-aa16-fcabe543b979")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "273955bd-66b7-4be8-9dec-375d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -6195,126 +4515,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "a4ed26e2-b60a-4ad2-b667-22fc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "2de365b2-538e-4590-9d90-39d54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cd0b00d8-626c-4b57-882b-05d74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4267c8f1-7e29-4033-ae55-7ed34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b6b3f18e-7ff8-4705-badf-b0794642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "2a0b999b-c188-474e-82be-c6384642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b6e5819a-27cf-4482-9803-43994642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c151d743-a447-47b1-b35b-af464642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot4.decoupling_cap"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ff02ff72-6b22-45a8-994b-31ce4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "18a2e7f7-9f4d-40e1-b8f0-b2c64642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "92d8c65c-f4f9-4f4d-942e-7e754642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -6555,22 +4755,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "92e444ca-7e7d-4a90-b654-7ec63c8f3ad7")
+			(uuid "24f25c96-05e1-4fff-b5e2-0279fc31a5a1")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "baafffb4-cd9b-4ca2-8779-1b694642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -6579,126 +4767,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "75681fd9-a8b1-4d78-9111-9ac04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "64c36e88-491d-4dad-9fc4-205a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c642d96c-c601-4c50-b524-c6c44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 990.0000002235174, \"max\": 1009.9999997764826}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c6973e8c-b314-4baf-9226-98664642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF1001TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "439d108f-4e71-4e41-be61-ecbf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "1kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "25b5c1f2-81a3-4c55-b78d-f4cd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fe22e141-7198-4c3f-92e8-71024642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bc838853-5b62-44f1-9c89-19504642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_res4"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b58b42ba-7fdc-47ad-8e0f-143e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fa252752-0f74-45ef-8185-9b254642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "68059488-2f5e-4df9-b193-e35e4642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -6926,22 +4994,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e95255da-ffc0-4204-9975-e9f2a92408db")
+			(uuid "c202d144-2216-4286-8488-7ac29e407684")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "61bc3fff-23cf-4fec-9189-12794642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -6954,150 +5010,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "640eaaab-8535-4470-91e0-6b104642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5c3ad9c7-b1eb-4821-a9b0-e7444642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7ea7bfbf-7712-4456-b366-52954642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "854680a1-d705-4cb6-a652-32b04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5794c15e-1861-42b6-b584-699d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d395ae1d-851e-4bee-a5f6-72614642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8d8d31e0-5d08-4592-85ed-5adf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "micro.lil_cap"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "25ed3380-3d97-46b2-ae59-c9234642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\esp32-s3\\elec\\layout\\default\\default.kicad_pcb:lil_cap]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b573d83c-d44e-459b-a8a8-35b84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6d70913c-470d-4975-b8df-4ee54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fd604c63-e49d-44f4-97f0-9afd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "7e6ee942-8e41-6941-af22-11619cc830a4"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1f4e00f9-3dbb-4e90-9f2f-b4094642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -7319,22 +5231,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1ba54b4a-5aca-4021-a8d5-db11fa397ff1")
+			(uuid "f23bba90-ddbc-415f-96a5-3308696fd933")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C709357"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "93c28df4-cf67-4665-b79a-4cc94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -7347,66 +5247,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "KH-TYPE-C-16P"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1dde425a-1a1a-4f0a-8a32-78774642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "usbc_connector.conn"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "2d48c082-77c0-4435-920d-e8024642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\usb-connectors\\elec\\layout\\default\\default.kicad_pcb:conn]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "994fa3c3-7055-4c2f-b609-ac9f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C709357"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d3f3e34d-0892-45c8-9df0-c8f44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "47a860e1-f87d-f46a-02dd-9bd75e92a0b2"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6291d0b2-7a10-40c4-8a7e-49194642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -7783,22 +5623,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "daa88c25-9031-4df5-984b-718f844b9c89")
+			(uuid "6b76f665-7d61-4abf-a294-2d6cab1fb612")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6da6f83d-fbaf-4d30-b29a-003d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -7807,126 +5635,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "41b4f1bd-ba69-4531-b610-777f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "58d4e4cc-e49d-46fe-95b6-a5f84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "672bf677-992b-4aa5-a1ad-2e294642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a88dbc95-5243-43b8-8627-b93e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f7549b1c-ce91-4c05-9d3c-28144642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8ec153ff-484c-4734-8230-56254642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "86436e7b-b87e-4115-9353-f4b64642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "54e0c98e-c46d-436a-a0f3-d62f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot3.decoupling_cap"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1fb3a0d6-a30b-4da3-91ad-a5744642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "de1f0945-c9c7-49fa-b140-29004642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6465e275-7689-4bc3-9b1a-2d0d4642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -8166,22 +5874,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "148811cd-315e-4541-8216-f66d1bc9b271")
+			(uuid "c0e3d32f-5cde-4ea9-a9c1-f3734d9118a1")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C45783"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cc18dd44-bb0f-4491-bc85-320b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -8194,150 +5890,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 1.759999993443489e-05, \"max\": 2.640000006556511e-05}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8c3d6d70-8314-4676-8ddc-ada74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 25.0, \"max\": 25.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "dc786814-ab94-4bcc-9c89-28d44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X5R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "3935e6c3-e730-4697-98e7-56904642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL21A226MAQNNNE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "18350ba2-7770-4315-a04f-f14c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "22µF ±20%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4194c3b6-8482-44f2-96c4-fa124642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "25V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4816bd0a-bb82-4c91-879b-bb214642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X5R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0013a756-3852-4be1-ba68-e69e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "ldo.output_cap"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "3e301ac7-a02d-4530-bb4c-c6f64642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\ams1117-33\\elec\\layout\\default\\default.kicad_pcb:output_cap]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0ec0d58d-9895-4905-912e-1ce84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C45783"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4b6f6b35-49df-47d2-8519-319a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0805"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "34ebb5fc-777c-4e79-9b1d-a7024642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "92d4c675-ac7f-b4b7-b381-ab9f63b02169"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0a77166f-c5a9-4fcb-a34a-e6ae4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -8559,22 +6111,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "66b444af-5f8b-4f34-ab0a-2c4df90094fe")
+			(uuid "662870c5-4e6e-464c-bf39-954e73b55a04")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fb4d66b4-3b3b-4e36-9f46-75324642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -8587,54 +6127,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "MCP41010-I/SN"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4fa69475-5448-4a09-8b8e-ad0d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot3.pot"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e650f92f-5ef1-49c5-a3d2-dc324642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e0bc8330-838e-4307-bb90-85f24642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "9dc4c415-1e33-a956-9466-e23780e755b7"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0b569607-310f-40f9-8770-3ac24642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -9016,22 +6508,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "53ec9f6a-f9b9-43b0-8627-5c1218dfcedb")
+			(uuid "b90024b2-5e12-4281-9116-0fd87373b1c6")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6d18e4ca-c015-49d5-b1c9-97434642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -9040,126 +6520,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "3321d2a2-9eb7-4957-9471-8b154642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "63438d53-8f59-4688-9bfd-42b44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0ae73d06-509b-49f2-a794-13414642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 990.0000002235174, \"max\": 1009.9999997764826}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0501b8f6-b948-435b-80d4-9fcf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF1001TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "38046946-a306-497a-a0df-0f764642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "1kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a2de648f-54b4-4f05-9dcf-06564642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ad9a3f7b-7513-4bcb-a3f7-85274642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "13bcda37-ca73-4d6d-afcb-60c24642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_res2"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8e64b169-be60-4ae3-9ce3-1db34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "db731c62-3d0a-46e3-9eee-59af4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ea44e6fa-82ff-4910-b026-9b4b4642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -9373,22 +6733,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d77cd159-3ea8-4552-9323-36208ef86750")
+			(uuid "75bba6a9-a543-4333-af82-9b539c8c4dec")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ee4cde9e-bbff-49c4-b36d-bffd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -9401,54 +6749,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "MCP41010-I/SN"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f98ccf82-8409-469e-9848-ab8f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot1.pot"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6a71dd29-90b5-4f66-9956-94e44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a64b58c0-84ac-4b72-8ca7-dcd34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "9dc4c415-1e33-a956-9466-e23780e755b7"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "683c496f-8de5-431a-9c11-33e04642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -9817,46 +7117,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "537b0ee3-fb08-45e2-81b1-dc552e07aafc")
+			(uuid "bb056d65-5742-4cf5-a71a-8245c19f0597")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "atopile_address" "MountingHole4.package"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d55b7419-4ac9-4c80-ba91-48024642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "4e3fb0e1-895c-f6b1-967a-d7881d270919"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1d12a621-d69c-448a-9d1b-aec64642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[.ato\\modules\\atopile\\mounting-holes\\layouts\\default\\default.kicad_pcb:package]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8c01e8cd-51cc-4125-842d-33f84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -9977,22 +7241,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a062f64c-9bb0-4a49-80b6-b784d8dc3c15")
+			(uuid "265a3800-f479-4f71-9d26-e36329029381")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C43251"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0b341a84-2bdf-4bf0-8e02-727c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -10001,126 +7253,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "6dca1dcc-a439-41ef-a8b4-4f4c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1624b651-6e44-4ef4-b9ab-df784642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9709031e-cb21-42c3-8637-f3cf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 3979.8000008985396, \"max\": 4060.1999991014595}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d511deef-5f34-4338-8713-5dec4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF4021TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9a0ac31b-fa20-4a7c-8c7a-7a744642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "4.02kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5a1dde41-f48f-4fc9-b0bd-958e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f5e88869-6d72-4e10-aaff-5f804642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f38d3862-13e5-4534-9ee6-c3694642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "limit_res4"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f59022bc-33e0-4962-8049-400f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C43251"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "50e81bbd-7732-47de-813d-3a464642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b0646710-3b11-4cd0-84c1-19e54642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -10334,22 +7466,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b25548e7-7266-4062-b5f2-11ee3986a55a")
+			(uuid "6c94f2eb-786f-4820-85ff-cb5b886e89f0")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C139797"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ec3830f8-5230-4283-97a5-ebb34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -10362,66 +7482,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "SKRPACE010"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7858858b-28c5-4595-88e4-ccf64642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "micro.enable_button.btn.btn"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ef5e37f1-9aa8-4d8e-b9dd-388b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\esp32-s3\\elec\\layout\\default\\default.kicad_pcb:enable_button.btn.btn]"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "26e4581f-50f4-4845-a435-22274642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C139797"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "57a47261-0394-48f8-8595-8e2d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "a1f0f96b-8e5a-a7da-520e-88e2cb5ca638"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "865c4bc3-a065-419a-94e2-90304642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -10673,22 +7733,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "435091a0-573c-4862-9c73-a3751421ab76")
+			(uuid "f2f59db1-a082-4310-b443-6f1d1ea69ef6")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C25905"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "94b33193-0a55-4c4b-804c-79784642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -10701,150 +7749,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f270e4fc-64ef-4225-ba84-f6cf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b5910178-9204-4745-b9cd-8d534642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 5049.000001139939, \"max\": 5150.999998860061}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e17ff967-ee3c-4bf2-a202-08504642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF5101TCE"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0fdc2b90-63fa-4a38-bd16-6afc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "5.1kΩ ±1%"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f850ca2b-26af-4f91-9e96-3f0c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fa3bb37f-3521-4b7a-9e69-33ca4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cb31eaa6-4bd1-4212-a62a-42c84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "usbc_connector.cc1_res"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "aad89864-7149-4628-aac9-fc064642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\usb-connectors\\elec\\layout\\default\\default.kicad_pcb:cc1_res]"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9071ba59-f2a5-441e-b9a6-97594642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C25905"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5d8ad707-a1fe-48b1-94aa-9b554642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "90c13353-c9b3-4e72-bf59-3a654642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "6ab7b69d-fa04-50f2-2501-0d1505a402b9"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "54dddcd1-36dc-4ee3-a62d-ee1f4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -11069,22 +7973,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "acfedc2c-e7ee-4b61-a295-fc25118ed3f5")
+			(uuid "51811798-88ac-4520-94f3-8c1fd5c8f6b7")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c4a79bc5-5c93-4e56-9ca6-43354642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -11093,126 +7985,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "f0b42acb-5356-4d21-aa70-590e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1ff51d5f-f7f9-4ea8-b8c7-7cdd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "343c9313-abe9-4cd1-acc2-f3f84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ee2e4cf9-7302-4668-b874-2bba4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7d6ff44c-04b6-4ab7-9bec-82054642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bd1a55bd-6454-4065-86bd-21154642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7cdeafec-d2a4-4005-be3c-f3f74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "74174e44-506d-4b64-8a20-60344642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_cap1"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d90751f1-d10c-4507-a0c7-50c04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5342cce4-8932-4144-87a2-19574642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "62656a85-d769-4155-88b5-dc084642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -11426,22 +8198,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3b2f7084-03fe-4b5b-a943-dd6108b7d5d3")
+			(uuid "44748862-216e-4957-a26a-f383c9f1582e")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "de6b9403-fda7-4000-af6c-78a24642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -11454,54 +8214,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "WJ127-5.0-02P-14-00A"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8d4e638e-e489-4d32-9e3f-b1cb4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "connector3"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9ebc446a-8161-4b13-ae86-48254642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "91515553-e8fc-4e8e-bb1c-a5274642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "bdd6b9a3-4529-f20f-821c-27dc81385498"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "89102ba8-d819-48d1-b9fd-ec694642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -11783,22 +8495,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "d4947456-5e24-409d-8a20-f42cfc2541ce")
+			(uuid "67a13e14-bf4a-4f0e-921a-93ba3d7584d1")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C15850"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bbba4101-7d8b-4459-9ee6-98084642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -11811,150 +8511,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.999999985098837e-06, \"max\": 1.1000000014901161e-05}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d3f59944-0003-4324-b6c6-30b44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 25.0, \"max\": 25.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8e31245b-2f2d-4818-94b3-64c74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X5R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "477ed499-91ec-4c3e-98d9-97104642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL21A106KAYNNNE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b72abccd-0c1b-41d2-8fd0-dd8e4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "10µF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ca0df12a-6b4e-415e-af67-99404642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "25V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "28c4390d-54d0-480e-86c7-9d154642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X5R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "368f48bc-4eb9-4b04-a5a5-7be94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "micro.big_cap_2"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9de2da76-dd1c-4328-b908-e14c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\esp32-s3\\elec\\layout\\default\\default.kicad_pcb:big_cap_2]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d7e35223-4aa8-4b1f-879f-aa8c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C15850"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "bb4d40dd-d76d-42ab-b45b-59004642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0805"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5f7158ef-6c0a-40d4-bff2-23944642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "92d4c675-ac7f-b4b7-b381-ab9f63b02169"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6eb06a8c-a5e5-4a0f-9031-12bc4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -12176,22 +8732,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "dce6efe0-616a-4bdf-bc6d-9ba3f6113075")
+			(uuid "c934e208-7acd-491a-bed1-c490e906b8be")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a4e85010-29c3-4c57-8d0a-ff574642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -12204,54 +8748,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "WJ127-5.0-02P-14-00A"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "eca9b377-2d88-4d75-88b1-128a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "connector2"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "86758f11-0931-4a52-8f5b-eeaf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C3703"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "21374b37-4a9a-46f8-801a-9daa4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "bdd6b9a3-4529-f20f-821c-27dc81385498"
-			(at 0 0 90)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b6c976bc-dd72-4fb3-889d-eb754642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -12521,46 +9017,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ff1addc3-d3b2-4b8c-bb4f-e7e35acef892")
+			(uuid "0a56afcd-b8a8-4f65-a6c5-25027e399e4a")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "atopile_address" "MountingHole2.package"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c01d2efe-ddd3-4df4-85d2-ccc84642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "4e3fb0e1-895c-f6b1-967a-d7881d270919"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "eebbf5f6-a763-4c8f-9b08-be224642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[.ato\\modules\\atopile\\mounting-holes\\layouts\\default\\default.kicad_pcb:package]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "c3dd7b12-4977-481e-b96a-76464642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -12668,46 +9128,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3ca639bc-21f0-4b2e-9ee8-6bd2dd53fb84")
+			(uuid "a142e19f-76f2-4d42-b419-3e897544aa8e")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "atopile_address" "MountingHole1.package"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "76200f5f-8e12-49c2-8e71-15ea4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "4e3fb0e1-895c-f6b1-967a-d7881d270919"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d133d52f-0989-435e-8d38-0dea4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[.ato\\modules\\atopile\\mounting-holes\\layouts\\default\\default.kicad_pcb:package]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7824c6f7-2405-4f1f-8ac2-80864642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -12828,22 +9252,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4657919b-602e-40ba-b173-ffe78463347e")
+			(uuid "d7a11c3c-1caa-487c-89b9-2822188e6f17")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C52923"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "caf56efa-2670-43f4-883d-75624642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -12852,138 +9264,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "7452b578-3017-453e-ab44-31864642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.999999985098838e-07, \"max\": 1.100000001490116e-06}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a6d04375-fa28-45ec-adf8-20e04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 25.0, \"max\": 25.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d494dd8c-c9a2-430f-aa8d-ebc04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X5R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "22157e14-a5ec-4598-b655-87b04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05A105KA5NQNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7b662fc1-e0fa-478c-bb60-1fdd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "1µF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7b80c584-c2f8-4b55-b322-8a644642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "25V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4adb84f0-e10b-48d4-90ae-65334642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X5R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d0a23981-f83a-40e6-a676-5cac4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "micro.en_cap"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "fa04f041-a585-4816-a19f-5c4a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\esp32-s3\\elec\\layout\\default\\default.kicad_pcb:en_cap]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e221c593-62ac-4d4a-a916-a2eb4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C52923"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "534d1107-4640-448b-a522-ffef4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "f366528b-bb4c-40d9-a87b-b0e74642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -13212,22 +9492,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3ccff3a1-a6db-43ed-9f7b-1e5910784961")
+			(uuid "497e1ce6-a64f-4cd6-a89f-5092aac18c8c")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e35bc146-a078-4106-a96b-e8c94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -13236,126 +9504,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "4b122f0d-be44-4abe-8e3f-0c264642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "73543945-5634-4f71-a346-05b94642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "35e02fbf-4c0f-4f57-9d62-ee134642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 990.0000002235174, \"max\": 1009.9999997764826}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b711c7b1-b54e-4a87-a4c2-91d14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF1001TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "efcd5523-4d46-42a9-9303-20d54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "1kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "3523e19f-e232-4364-a0ba-10844642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a38f6220-9988-4cc5-89f9-e9354642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ebba02d1-3ef7-4151-9083-87eb4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_res3"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "eadc4ddd-7187-4f13-86c8-12d14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C11702"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "16c3fb9a-30a8-48f0-9101-90684642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "04a88d67-508d-4381-b3ea-d9754642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -13569,22 +9717,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "bcc5e895-0e13-492d-b9ea-ac6903b8fc43")
+			(uuid "d93a9ec9-7b1a-47ac-a9e7-ed2a35272816")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "72d42515-7866-4dd5-9ec0-053f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -13597,54 +9733,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "MCP41010-I/SN"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "dbc450e5-bba4-41c3-8b7a-ba8b4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "digi_pot4.pot"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ccc65dd8-2331-480d-8d73-6f5d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C17064"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "80ca1de3-6079-44ab-a22d-7bd44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "9dc4c415-1e33-a956-9466-e23780e755b7"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "7469a672-5167-48e0-9aa1-589c4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -14013,46 +10101,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f44764a0-e540-4b4a-8461-d11956273890")
+			(uuid "2df06c45-78ab-44c5-8825-fe0da90066c7")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "atopile_address" "MountingHole3.package"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "83f30d9e-c7b7-4744-8ed5-69cd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "4e3fb0e1-895c-f6b1-967a-d7881d270919"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "67228867-a39a-4e73-b2b9-3bc54642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[.ato\\modules\\atopile\\mounting-holes\\layouts\\default\\default.kicad_pcb:package]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9a40149f-bc67-4be3-8a4a-a5fc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -14173,22 +10225,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "8d679d97-6ef0-4818-93ab-1ada88cda6a6")
+			(uuid "8e353888-0cea-4b9d-8082-ce58d8498fef")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C43251"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9b7a5b76-a4f3-49b7-b185-fab44642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -14197,126 +10237,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "0e93d72f-78e4-494b-bb20-00ba4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "ba7d017f-a1db-49e5-998c-412f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "3b7048da-33a6-40df-9d1f-8bd74642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 3979.8000008985396, \"max\": 4060.1999991014595}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "efab98c1-72fa-4fb9-b259-5f164642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF4021TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cb2a22f4-ea5c-4237-9cff-f9e34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "4.02kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9332393e-fa57-4ef4-b186-e6024642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "dfdfca64-d2c4-44b5-9e4c-3e8d4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "4d625027-e80b-48f2-a343-b4c64642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "limit_res1"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "db398a63-a973-4b35-beec-a1cd4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C43251"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "21f4e229-9e49-4128-8790-53cb4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e6bf87eb-86cd-480b-882c-3b5e4642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -14545,22 +10465,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a87cb081-46e0-4670-81c0-a396447daff3")
+			(uuid "523470de-62ef-45b1-a41a-73ace86bd761")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5bd5b22a-cf30-43ea-be63-30ea4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -14569,126 +10477,6 @@
 			(layer "User.9")
 			(hide yes)
 			(uuid "ed2f3e8e-4589-45e1-b736-b20f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_capacitance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 8.99999998509884e-08, \"max\": 1.1000000014901162e-07}}]}}, \"unit\": \"farad\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b1172cfa-0bc8-4bf1-9ed2-83ed4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 16.0, \"max\": 16.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0905124a-075d-4eb7-890a-5eed4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_temperature_coefficient" "{\"type\": \"EnumSet\", \"data\": {\"elements\": [{\"name\": \"X7R\"}], \"enum\": {\"name\": \"TemperatureCoefficient\", \"values\": {\"C0G\": 8.0, \"X5R\": 4.0, \"X6R\": 5.0, \"X7R\": 6.0, \"X7S\": 3.0, \"X8R\": 7.0, \"Y5V\": 1.0, \"Z5U\": 2.0}}}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "147bc87e-a167-49d4-8774-a7eb4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "CL05B104KO5NNNC"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "37f281aa-2043-45d1-b06a-fce54642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "capacitance" "100nF ±10%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "0080161f-9c71-4e9c-af55-32b64642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "16V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "a0c67aba-7465-4ec9-b693-fb1f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "temperature_coefficient" "X7R"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "85228516-f2fa-4fa9-9fe7-2bab4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "filter_cap3"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "9aba203c-186b-404b-a67b-9eca4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C1525"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cb2ece9a-6067-4c83-bee9-2cde4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b0e8fd41-0c93-4fc8-9df3-b1ad4642524b")
 			(effects
 				(font
 					(size 1 1)
@@ -14902,22 +10690,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ce6e9252-8087-499f-b1cb-1b0448439f98")
+			(uuid "b57fc1b3-5753-473e-9660-de2633a9ace8")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C6186"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "cf0cb31b-f7e6-42e1-9df0-57a24642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -14930,66 +10706,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "AMS1117-3.3"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "852ad3f4-889d-4ee4-a904-ae4a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "ldo.ic"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "43a65460-6b27-4863-855b-16b14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\ams1117-33\\elec\\layout\\default\\default.kicad_pcb:ic]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "1b9d7419-a95d-476c-b500-26084642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C6186"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e85fea8d-599c-43d3-b5b3-72074642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "5e948520-e30d-e781-35cf-3447a15e19e0"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "6f0ab8f3-3e02-4ce8-a669-24da4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)
@@ -15210,22 +10926,10 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "66242dfc-fdea-44bd-a4f5-8d9767727b95")
+			(uuid "d197fff7-196e-48e4-a15f-806179beed8c")
 			(effects
 				(font
 					(size 1 1)
-				)
-			)
-		)
-		(property "LCSC" "C25905"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "91391392-6281-4ae3-9f18-3a2f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
 				)
 			)
 		)
@@ -15238,150 +10942,6 @@
 				(font
 					(size 1 1)
 					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_power" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 0.0625, \"max\": 0.0625}}]}}, \"unit\": \"watt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "8fb3bcd3-95f0-4bec-96a9-a98c4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_max_voltage" "{\"type\": \"Quantity_Set_Discrete\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 50.0, \"max\": 50.0}}]}}, \"unit\": \"volt\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "75ae948d-023e-4bdd-8715-6aef4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "PARAM_resistance" "{\"type\": \"Quantity_Interval_Disjoint\", \"data\": {\"intervals\": {\"type\": \"Numeric_Interval_Disjoint\", \"data\": {\"intervals\": [{\"type\": \"Numeric_Interval\", \"data\": {\"min\": 5049.000001139939, \"max\": 5150.999998860061}}]}}, \"unit\": \"ohm\"}}"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "e619df83-2c0c-4399-a990-5bcc4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Partnumber" "0402WGF5101TCE"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "df280ec0-e6fc-41b9-af19-20cf4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "resistance" "5.1kΩ ±1%"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "5f3398c8-5db2-4d55-b65b-af9a4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_power" "62.5mW"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "78597818-2ce5-4441-a03b-91d04642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "max_voltage" "50V"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "06784c65-bc45-4313-aa33-e0f14642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_address" "usbc_connector.cc2_res"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "80799b9c-ee31-4b11-b212-b35f4642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "atopile_subaddresses" "[elec\\src\\usb-connectors\\elec\\layout\\default\\default.kicad_pcb:cc2_res]"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "dc9eb8da-e0cf-4400-a64d-cb214642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "lcsc_id" "C25905"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "d661679e-e517-4e44-9699-6b824642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "package" "0402"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "b6b1e83b-c1fd-4db3-b6a0-cbd34642524b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "__atopile_lib_fp_hash__" "6ab7b69d-fa04-50f2-2501-0d1505a402b9"
-			(at 0 0 0)
-			(layer "User.9")
-			(hide yes)
-			(uuid "feaddda3-941a-40ea-97a1-8fdb4642524b")
-			(effects
-				(font
-					(size 0.125 0.125)
-					(thickness 0.01875)
 				)
 			)
 		)

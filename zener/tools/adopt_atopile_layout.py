@@ -14,13 +14,50 @@ import re, sys, uuid
 
 ref_path, gen_path, out_path = sys.argv[1:]
 
+def props_by_refdes(text):
+    """Property names on each footprint of the fresh Zener board."""
+    out = {}
+    for blk in text.split("\n\t(footprint ")[1:]:
+        ref = re.search(r'\(property "Reference" "([^"]+)"', blk).group(1)
+        out[ref] = set(re.findall(r'\n\t\t\(property "([^"]+)"', blk))
+    return out
+
+
+def drop_properties(fp, keep):
+    """Remove top-level (property ...) blocks of fp whose name is not in keep."""
+    out, i = [], 0
+    for m in re.finditer(r'\n\t\t\(property "([^"]+)"', fp):
+        if m.start() < i or m.group(1) in keep:
+            continue
+        depth, k = 0, m.start() + 1
+        while True:
+            c = fp[k]
+            if c == '"':
+                k = fp.index('"', k + 1)
+                while fp[k - 1] == "\\":
+                    k = fp.index('"', k + 1)
+            elif c == "(":
+                depth += 1
+            elif c == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        out.append(fp[i:m.start()])
+        i = k + 1
+    out.append(fp[i:])
+    return "".join(out)
+
+
 def paths_by_refdes(text):
     out = {}
     for m in re.finditer(r'\(property "Reference" "([^"]+)".*?\(property "Path" "([^"]+)"', text, re.S):
         out[m.group(1)] = m.group(2)
     return out
 
-gen = paths_by_refdes(open(gen_path).read())
+gen_text = open(gen_path).read()
+gen = paths_by_refdes(gen_text)
+gen_props = props_by_refdes(gen_text)
 src = open(ref_path).read()
 
 # Split the board into footprint blocks by scanning parens.
@@ -45,6 +82,9 @@ while True:
     refm = re.search(r'\(property "Reference" "([^"]+)"', fp)
     zpath = gen.get(refm.group(1)) if refm else None
     if zpath:
+        # Drop atopile's properties (atopile_address, PARAM_*, LCSC, ...):
+        # pcb layout leaves fields it doesn't own alone, so they would go stale.
+        fp = drop_properties(fp, gen_props[refm.group(1)] - {"Path"})
         u = str(uuid.uuid5(uuid.NAMESPACE_URL, zpath))
         kiid = f'\n\t\t(path "/{u}/{u}")'
         if '\n\t\t(path ' in fp:
