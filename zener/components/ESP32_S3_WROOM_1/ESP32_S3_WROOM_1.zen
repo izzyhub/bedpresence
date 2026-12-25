@@ -1,4 +1,9 @@
-"""Espressif ESP32-S3-WROOM-1-N16R2 module (LCSC C2913205)."""
+"""Espressif ESP32-S3-WROOM-1-N16R2 module."""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "ESP32-S3-WROOM-1-N16R2"
+PART = PARTS[MPN]
 
 # GPIOs bonded out on the WROOM-1 (IO19/IO20 are the USB pins).
 GPIOS = [
@@ -48,9 +53,9 @@ IO = {n: io("IO" + str(n), Net, optional=True) for n in GPIOS}
 Component(
     name="ESP32_S3",
     symbol=Symbol(library="ESP32-S3-WROOM-1-N16R2.kicad_sym"),
-    footprint=File("WIRELM-SMD_ESP32-S3-WROOM-1.kicad_mod"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
     prefix="U",
-    part=Part(mpn="ESP32-S3-WROOM-1-N16R2", manufacturer="Espressif Systems"),
-    properties={"LCSC": "C2913205"},
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
     pins={"3V3": V3V3, "GND": GND, "EN": EN, "TXD0": TXD0, "RXD0": RXD0} | {"IO" + str(n): IO[n] for n in GPIOS},
 )

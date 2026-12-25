@@ -19,8 +19,6 @@ Resistor(
     name="R2",
     value="5.1k 1%",
     package="0402",
-    mpn="0402WGF5101TCE",
-    manufacturer="UNI-ROYAL(Uniroyal Elec)",
     P1=CC1,
     P2=GND,
 )
@@ -28,8 +26,6 @@ Resistor(
     name="R3",
     value="5.1k 1%",
     package="0402",
-    mpn="0402WGF5101TCE",
-    manufacturer="UNI-ROYAL(Uniroyal Elec)",
     P1=CC2,
     P2=GND,
 )

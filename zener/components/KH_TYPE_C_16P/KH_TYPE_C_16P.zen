@@ -1,4 +1,9 @@
-"""Shenzhen Kinghelm KH-TYPE-C-16P USB 2.0 Type-C receptacle (LCSC C709357)."""
+"""Shenzhen Kinghelm KH-TYPE-C-16P USB 2.0 Type-C receptacle."""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "KH-TYPE-C-16P"
+PART = PARTS[MPN]
 
 load("@stdlib/interfaces.zen", "Usb2")
 
@@ -13,10 +18,10 @@ SBU2 = io(Net, optional=True)
 Component(
     name="KH_TYPE_C_16P",
     symbol=Symbol(library="KH-TYPE-C-16P.kicad_sym"),
-    footprint=File("USB-C-SMD_KH-TYPE-C-16P.kicad_mod"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
     prefix="USB",
-    part=Part(mpn="KH-TYPE-C-16P", manufacturer="Shenzhen Kinghelm Elec"),
-    properties={"LCSC": "C709357"},
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
     pins={
         "VBUS": VBUS,
         "GND": GND,

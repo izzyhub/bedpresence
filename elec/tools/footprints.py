@@ -14,6 +14,17 @@ def location(node):
     return number(at[1]), number(at[2]), number(at[3]) % 360 if len(at) > 3 else 0
 
 
+def absolute(fp, pad):
+    """Board position of a pad. KiCad rotates footprints clockwise in Y-down
+    coordinates; pad angles in the file already include the footprint's."""
+    import math
+
+    x, y, angle = location(fp)
+    dx, dy, _ = location(pad)
+    c, s = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    return x + dx * c + dy * s, y - dx * s + dy * c
+
+
 def pattern(fp):
     """Multiset of layer-specific apertures in the footprint's local frame."""
     result = Counter()

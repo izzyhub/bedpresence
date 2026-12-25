@@ -533,7 +533,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)
@@ -2769,7 +2769,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "User.9")
 			(hide yes)
@@ -3034,7 +3034,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)
@@ -4571,7 +4571,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "User.9")
 			(hide yes)
@@ -5354,7 +5354,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)
@@ -7346,7 +7346,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)
@@ -8105,7 +8105,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)
@@ -8623,7 +8623,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "User.9")
 			(hide yes)
@@ -10618,7 +10618,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)
@@ -11377,7 +11377,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)
@@ -12174,7 +12174,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "User.9")
 			(hide yes)

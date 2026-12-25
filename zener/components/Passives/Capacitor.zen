@@ -1,30 +1,45 @@
-"""Use the original land patterns and preserve supplier identity."""
+"""A capacitor chosen from the vendored catalog (elec/catalog/parts.json).
+
+Give the value the circuit needs and the package. The one catalog part whose
+nominal value and tolerance lie within it is used, with its land pattern,
+MPN and LCSC number. A tighter tolerance is accepted, a looser one or a
+different nominal is not. Pass mpn to choose between several matches.
+"""
 
 load("@stdlib/units.zen", "Capacitance", "Voltage")
 load("@stdlib/generics/_tables.zen", "format_value")
+load("../../catalog.zen", "PARTS")
 
 package = config(str)
-value = config(Capacitance)
-mpn = config(str)
-manufacturer = config(str)
+value = config(Capacitance, help="Required value; the chosen part must lie within it")
+mpn = config(str, optional=True, help="Choose between several matching catalog parts")
 voltage = config(Voltage, optional=True)
 P1 = io(Net)
 P2 = io(Net)
 
-lcsc = {
-    "CL21A106KAYNNNE": "C15850",
-    "CL05B104KO5NNNC": "C1525",
-    "CL21A226MAQNNNE": "C45783",
-    "CL05A105KA5NQNC": "C52923",
-}
+matches = [
+    key
+    for key, part in PARTS.items()
+    if part["type"] == "capacitor"
+    and part["package"] == package
+    and Capacitance(part["value"]).within(value)
+    and (not mpn or key == mpn)
+]
+if len(matches) != 1:
+    error(
+        "%s %s capacitor: %d catalog parts match %s. Add one to elec/catalog/parts.json and run nix run .#zener-build, or pass mpn."
+        % (value, package, len(matches), matches)
+    )
+PART = PARTS[matches[0]]
+actual = Capacitance(PART["value"])
 
 Component(
     name="C",
     prefix="C",
     type="capacitor",
-    part=Part(mpn=mpn, manufacturer=manufacturer),
+    part=Part(mpn=matches[0], manufacturer=PART["manufacturer"]),
     symbol=Symbol("@stdlib/kicad-symbols/Device.kicad_symdir/C_Small.kicad_sym"),
-    footprint=File("C" + package + ".kicad_mod"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
     pins={"1": P1, "2": P2},
-    properties={"LCSC": lcsc[mpn], "value": format_value(value, voltage), "package": package, "capacitance": value},
+    properties={"LCSC": PART["lcsc"], "value": format_value(actual, voltage), "package": package, "capacitance": actual},
 )

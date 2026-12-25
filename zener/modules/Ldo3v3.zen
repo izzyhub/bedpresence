@@ -13,8 +13,6 @@ Capacitor(
     value="10uF 10%",
     package="0805",
     voltage="25V",
-    mpn="CL21A106KAYNNNE",
-    manufacturer="Samsung Electro-Mechanics",
     P1=VIN,
     P2=GND,
 )
@@ -24,8 +22,6 @@ Capacitor(
     name="C2",
     value="22uF 20%",
     package="0805",
-    mpn="CL21A226MAQNNNE",
-    manufacturer="Samsung Electro-Mechanics",
     P1=VOUT,
     P2=GND,
 )
