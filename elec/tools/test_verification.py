@@ -173,7 +173,7 @@ class BoardTests(unittest.TestCase):
             "moved": flashes[:i] + [(ref, x + 0.01, y, w, h)] + flashes[i + 1 :],
             "resized": flashes[:i] + [(ref, x, y, w + 0.01, h)] + flashes[i + 1 :],
             "missing": flashes[:i] + flashes[i + 1 :],
-            "programming paste": flashes + [("U5", x, y, w, h)],
+            "extra paste": flashes + [("U5", x, y, w, h)],
             "unowned": flashes + [(None, x, y, w, h)],
         }
         with tempfile.TemporaryDirectory() as tmp:

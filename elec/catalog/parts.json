@@ -23,11 +23,11 @@
     "manufacturer": "UNI-ROYAL",
     "value": "5.1kΩ ±1%"
   },
-  "AMS1117-3.3": {
-    "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
-    "lcsc": "C6186",
-    "manufacturer": "Advanced Monolithic Systems",
-    "value": ""
+  "0402WGF9091TCE": {
+    "footprint": "R0402",
+    "lcsc": "C11549",
+    "manufacturer": "UNI-ROYAL",
+    "value": "9.09kΩ ±1%"
   },
   "CL05A105KA5NQNC": {
     "footprint": "C0402",
@@ -46,12 +46,6 @@
     "lcsc": "C15850",
     "manufacturer": "Samsung Electro-Mechanics",
     "value": "10µF ±10%"
-  },
-  "CL21A226MAQNNNE": {
-    "footprint": "C0805",
-    "lcsc": "C45783",
-    "manufacturer": "Samsung Electro-Mechanics",
-    "value": "22µF ±20%"
   },
   "ESP32-S3-WROOM-1-N16R2": {
     "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
@@ -78,17 +72,28 @@
     "manufacturer": "",
     "value": ""
   },
+  "RK73H1ETTP1821F": {
+    "footprint": "R0402",
+    "lcsc": "C2479705",
+    "manufacturer": "KOA",
+    "value": "1.82kΩ ±1%"
+  },
   "SKRPACE010": {
     "footprint": "KEY-SMD_4P-L4.2-W3.2-P2.20-LS4.6",
     "lcsc": "C139797",
     "manufacturer": "ALPSALPINE",
     "value": ""
   },
-  "TAG-CONNECT_TC2050-IDC": {
-    "footprint": "TAG-CONNECT_TC2050-IDC",
-    "footprint_only": true,
-    "lcsc": "",
-    "manufacturer": "",
+  "TLV75901PDRVR": {
+    "footprint": "WSON-6_L2.0-W2.0-P0.65-TL-EP",
+    "lcsc": "C544759",
+    "manufacturer": "Texas Instruments",
+    "value": ""
+  },
+  "USBLC6-2SC6": {
+    "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+    "lcsc": "C7519",
+    "manufacturer": "STMicroelectronics",
     "value": ""
   },
   "WJ127-5.0-02P-14-00A": {

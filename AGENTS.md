@@ -2,7 +2,9 @@
 
 ## Board verification
 
-The board entry point on this branch is `zener/Bedpresence.zen`.
+The board entry point is `zener/Bedpresence.zen`, laid out in KiCad 10 in
+`zener/layout/Bedpresence`. The atopile design in `elec/src` is kept for
+reference and is no longer developed.
 For PCB or parts changes, follow the [verification guide](elec/catalog/README.md).
 On x86_64 Linux, run `nix build .#checks.x86_64-linux.zener` from the repository
 root and review `result/review/drc.json` and the manufacturing files.

@@ -10,24 +10,26 @@ from netlist import child, children, pcb_data, properties
 def connections():
     """Expected multi-pin nets. Physical pin numbers, including the WROOM module."""
     nets = {
-        "GND": "U6.1 U7.1 U7.40 U7.41 U5.3 U5.5 USB1.1 USB1.2 USB1.3 USB1.4 "
-        "USB1.A1 USB1.A12 USB1.B1 USB1.B12 R2.2 R3.2 SW1.3 SW1.4",
-        "VBUS": "USB1.A4 USB1.A9 USB1.B4 USB1.B9 U6.3 C1.1",
-        "3V3": "U6.2 U6.4 U7.2 U5.1 R1.1 C2.1 C3.1 C4.1 C5.1",
+        "GND": "U7.1 U7.40 U7.41 U5.3 U5.7 USB1.1 USB1.2 USB1.3 USB1.4 "
+        "USB1.A1 USB1.A12 USB1.B1 USB1.B12 R2.2 R3.2 R13.2 SW1.3 SW1.4 SW2.3 SW2.4",
+        # U5.4 is the LDO's enable, tied to its input. U5.5 must stay open.
+        "VBUS": "USB1.A4 USB1.A9 USB1.B4 USB1.B9 U5.4 U5.6 C1.1 C2.1 D3.5",
+        "3V3": "U5.1 U7.2 R1.1 R12.1 R14.1 C3.1 C4.1 C5.1 C15.1 D1.5 D2.5",
+        "Feedback": "U5.2 R12.2 R13.1",
         "CC1": "USB1.A5 R2.1",
         "CC2": "USB1.B5 R3.1",
-        "D+": "USB1.A6 USB1.B6 U7.14",
-        "D-": "USB1.A7 USB1.B7 U7.13",
+        "D+": "USB1.A6 USB1.B6 U7.14 D3.1 D3.6",
+        "D-": "USB1.A7 USB1.B7 U7.13 D3.3 D3.4",
         "EN": "U7.3 R1.2 SW1.1 SW1.2 C14.1",
-        "TCK": "U5.4 U7.32",
-        "TDI": "U5.8 U7.34",
-        "TDO": "U5.6 U7.33",
-        "TMS": "U5.2 U7.35",
+        "Boot": "U7.27 R14.2 SW2.1 SW2.2",
         "SCK": "U7.20",
         "MOSI": "U7.21",
     }
-    for c in range(1, 15):
+    for c in range(1, 16):
         nets["GND"] += f" C{c}.2"
+    for d in range(1, 4):
+        nets["GND"] += f" D{d}.2"
+    clamps = ["D1.1 D1.6", "D1.3 D1.4", "D2.1 D2.6", "D2.3 D2.4"]
     for n, (cs, adc) in enumerate([(19, 39), (8, 38), (9, 4), (10, 5)], 1):
         nets["GND"] += f" U{n}.4 P{n}.2 H{n}.1"
         nets["3V3"] += f" U{n}.8 C{5 + n}.1 R{7 + n}.1"
@@ -35,7 +37,7 @@ def connections():
         nets["MOSI"] += f" U{n}.3"
         nets[f"CS{n}"] = f"U{n}.1 U7.{cs}"
         nets[f"Limit{n}"] = f"U{n}.5 R{7 + n}.2"
-        nets[f"Sense{n}"] = f"U{n}.6 U{n}.7 P{n}.1 R{3 + n}.1"
+        nets[f"Sense{n}"] = f"U{n}.6 U{n}.7 P{n}.1 R{3 + n}.1 {clamps[n - 1]}"
         nets[f"ADC{n}"] = f"R{3 + n}.2 C{9 + n}.1 U7.{adc}"
     return {name: frozenset(pins.split()) for name, pins in nets.items()}
 

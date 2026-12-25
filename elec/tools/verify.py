@@ -22,7 +22,7 @@ from footprints import absolute, location, number
 from netlist import child, children, compare, parse_sexpr, properties
 
 ROOT = Path(__file__).resolve().parents[1]
-REFERENCE = ROOT / "layout/default/default.kicad_pcb"
+REFERENCE = ROOT.parent / "zener/layout/Bedpresence/Bedpresence.kicad_pcb"
 # Millimetres. KiCad writes Gerbers at 1 nm and drills at 1 um resolution.
 TOLERANCE = 0.002
 
@@ -357,7 +357,7 @@ def verify(source, out):
         raise ValueError("missing Gerbers")
     for gerber in gerbers:
         read_gerber(gerber)
-    # Includes U7's exposed ground lands and the bare U5 contacts (no paste).
+    # Includes U7's exposed ground lands.
     for layer in ("F_Mask", "B_Mask", "F_Paste", "B_Paste"):
         check_flashes(out / f"board-{layer}.gbr", tree)
     run("export", "drill", "--excellon-separate-th", "-o", out)

@@ -2,6 +2,10 @@
 
 ## Current verified workflow
 
+Zener is now the main design, and its circuit has moved on from the port
+described here: a TLV75901 LDO, ESD clamps and a boot button were added, and
+the TC2050 header was removed.
+
 Run `nix build .#checks.x86_64-linux.zener`. The reviewed board and
 manufacturing files appear in `result/review/`. See the [verification
 guide](elec/catalog/README.md) for check details and limitations.

@@ -1,52 +1,61 @@
 """
 bedpresence: ESP32-S3 bed-presence sensor.
 
-USB-C 5V -> AMS1117 3.3V -> ESP32-S3. Four force-sensitive resistors, each in
+USB-C 5V -> TLV75901 3.3V -> ESP32-S3. Four force-sensitive resistors, each in
 series with an MCP41010 digital pot (used as a rheostat) so the divider can be
 trimmed per sensor; the sense nodes go to ADC1 pins (ADC1 keeps working while
 WiFi is on; ADC2 does not). The pots share one SPI bus with a chip select each.
 """
 
 load("@stdlib/board.zen", "BoardConfig", "Constraints", "Copper", "DesignRules", "Holes", "NetClass")
-load("@stdlib/interfaces.zen", "Analog", "Jtag", "Spi", "Usb2")
+load("@stdlib/interfaces.zen", "Analog", "Spi", "Usb2")
 
 UsbC = Module("modules/UsbC.zen")
 Ldo3v3 = Module("modules/Ldo3v3.zen")
 Esp32S3 = Module("modules/Esp32S3.zen")
 FsrChannel = Module("modules/FsrChannel.zen")
-TC2050 = Module("components/TC2050/TC2050.zen")
+Usblc6 = Module("components/USBLC6_2SC6/USBLC6_2SC6.zen")
 MountingHole = Module("components/MountingHole/MountingHole.zen")
 
 VBUS = Power(voltage="5V")
 V3V3 = Power(voltage="3.3V")
 GND = Ground()
 USB = Usb2()
-JTAG = Jtag()
 SPI_MOSI = Net()
 SPI_SCK = Net()
 
 UsbC(name="USB_IN", VBUS=VBUS, GND=GND, USB=USB)
 Ldo3v3(name="LDO", VIN=VBUS, VOUT=V3V3, GND=GND)
 
-# The TC2050's pin 1 is the target reference the probe level-shifts against:
-# it must be 3V3 (not 5V), since the JTAG pins are 3V3 logic.
-TC2050(name="U5", VREF=V3V3, GND=GND, JTAG=JTAG)
-
 # (ESP32 GPIO for chip select, ESP32 ADC1 GPIO) per FSR channel
 CHANNELS = [(11, 1), (15, 2), (16, 4), (17, 5)]
 
 gpio = {"IO12": SPI_SCK, "IO13": SPI_MOSI}
+sense = []
 for i, (cs_pin, adc_pin) in enumerate(CHANNELS):
     n = i + 1
     cs = Net("FSR%d_CS" % n)
     adc = Analog("FSR%d_ADC" % n)
+    sense.append(Net("FSR%d_SENSE" % n))
     FsrChannel(
-        name="FSR%d" % n, n=n, V3V3=V3V3, GND=GND, ADC=adc, SPI=Spi("FSR%d_SPI" % n, CS=cs, MOSI=SPI_MOSI, CLK=SPI_SCK)
+        name="FSR%d" % n,
+        n=n,
+        V3V3=V3V3,
+        GND=GND,
+        ADC=adc,
+        SENSE=sense[i],
+        SPI=Spi("FSR%d_SPI" % n, CS=cs, MOSI=SPI_MOSI, CLK=SPI_SCK),
     )
     gpio["IO%d" % cs_pin] = cs
     gpio["IO%d" % adc_pin] = adc
 
-Esp32S3(name="MCU", V3V3=V3V3, GND=GND, USB=USB, JTAG=JTAG, **gpio)
+# ESD clamps on the FSR terminals: the leads run under bedding and the digipot
+# wiper pins sit directly on the screw terminals. Clamped to 3V3.
+Usblc6(name="D1", VDD=V3V3, GND=GND, IO1=sense[0], IO2=sense[1])
+Usblc6(name="D2", VDD=V3V3, GND=GND, IO1=sense[2], IO2=sense[3])
+
+# Debugging is over the ESP32-S3's USB-Serial-JTAG, so there is no JTAG header.
+Esp32S3(name="MCU", V3V3=V3V3, GND=GND, USB=USB, **gpio)
 
 for n in range(1, 5):
     MountingHole(name="H%d" % n, P1=GND)

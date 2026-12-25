@@ -1,27 +1,28 @@
-"""AMS1117-3.3 LDO with its input and output capacitors."""
+"""TLV75901 LDO set to 3.3V, with its feedback divider and capacitors.
 
+1A with ~225mV dropout at full load and stable with ceramic capacitors. The
+AMS1117 it replaced needs >=4.4V in to hold 3V3, which a sagging USB cable does
+not guarantee.
+"""
+
+Resistor = Module("../components/Passives/Resistor.zen")
 Capacitor = Module("../components/Passives/Capacitor.zen")
-Ams1117 = Module("../components/AMS1117_3_3/AMS1117_3_3.zen")
+Tlv75901 = Module("../components/TLV75901/TLV75901.zen")
 
-VIN = io(Power(voltage="4.75V to 15V"))
+VIN = io(Power(voltage="3.6V to 6V"))
 VOUT = io(Power(voltage="3.3V"))
 GND = io(Ground)
 
-Ams1117(name="U6", VIN=VIN, VOUT=VOUT, GND=GND)
-Capacitor(
-    name="C1",
-    value="10uF 10%",
-    package="0805",
-    voltage="25V",
-    P1=VIN,
-    P2=GND,
-)
+FB = Net()
 
-# The AMS1117 datasheet calls for >=22uF on the output for stability.
-Capacitor(
-    name="C2",
-    value="22uF 20%",
-    package="0805",
-    P1=VOUT,
-    P2=GND,
-)
+# Enabled whenever there is input power.
+Tlv75901(name="U5", VIN=VIN, VOUT=VOUT, GND=GND, EN=VIN, FB=FB)
+
+# VOUT = 0.55V * (1 + 9.09k / 1.82k) = 3.30V
+Resistor(name="R12", value="9.09k 1%", package="0402", P1=VOUT, P2=FB)
+Resistor(name="R13", value="1.82k 1%", package="0402", P1=FB, P2=GND)
+
+# Bulk capacitor on VBUS, then the 1uF the datasheet wants at each pin.
+Capacitor(name="C1", value="10uF 10%", package="0805", voltage="25V", P1=VIN, P2=GND)
+Capacitor(name="C2", value="1uF 10%", package="0402", P1=VIN, P2=GND)
+Capacitor(name="C15", value="1uF 10%", package="0402", P1=VOUT, P2=GND)

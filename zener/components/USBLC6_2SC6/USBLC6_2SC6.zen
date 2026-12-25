@@ -1,0 +1,26 @@
+"""ST USBLC6-2SC6 two-line rail-to-rail ESD clamp, SOT-23-6.
+
+Each line is steered to VDD / GND through low-capacitance diodes, with a TVS
+across the rail. Tie VDD to the rail the protected lines live on (VBUS for USB
+data, 3V3 for the FSR sense lines).
+"""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "USBLC6-2SC6"
+PART = PARTS[MPN]
+
+VDD = io(Power)
+GND = io(Ground)
+IO1 = io(Net)
+IO2 = io(Net)
+
+Component(
+    name="USBLC6",
+    symbol=Symbol(library="USBLC6-2SC6.kicad_sym"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
+    prefix="D",
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
+    pins={"1": IO1, "6": IO1, "3": IO2, "4": IO2, "2": GND, "5": VDD},
+)

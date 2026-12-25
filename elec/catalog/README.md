@@ -5,28 +5,27 @@ The verifier writes a new directory and leaves the input board alone.
 
 ```sh
 python3 elec/tools/test_verification.py
-python3 elec/tools/verify.py elec/layout/default/default.kicad_pcb build/review-01
+python3 elec/tools/verify.py zener/layout/Bedpresence/Bedpresence.kicad_pcb build/review-01
 ```
 
 For the checked outputs from CI, run the command on the corresponding branch.
 
 | Branch | Command on x86_64 Linux | Review directory |
 | --- | --- | --- |
-| main | `nix build .#checks.x86_64-linux.drc` | `result/` |
-| port/zener | `nix build .#checks.x86_64-linux.zener` | `result/review/` |
+| main | `nix build .#checks.x86_64-linux.zener` | `result/review/` |
 | port/tscircuit | `nix build .#checks.x86_64-linux.tscircuit-layout` | `result/review/` |
 
 The tscircuit check runs `tscircuit/scripts/finish.py` before verification.
 Use the resulting KiCad board for review. Raw `tsci` exports still contain
-the temporary pad 41 bridge, programming contact paste and a single-layer
+the temporary pad 41 bridge, programming contact paste (since removed from this board) and a single-layer
 antenna keepout. The script targets the pinned exporter and fails if its
 expected edits change. Review these workarounds after any upgrade.
 
 ## What to review
 
 - `board.kicad_pcb` has refilled zones. The verifier uses the reference
-  `default.kicad_pro` rules for every compiler and preserves title variables.
-  All 30 multi-pin nets are specified independently by physical pin in
+  `Bedpresence.kicad_pro` rules for every compiler and preserves title variables.
+  All 28 multi-pin nets are specified independently by physical pin in
   `elec/tools/bedpresence.py`. The outline and two-layer antenna keepout
   are relative to U7. Placement of other parts remains editable.
 - `drc.json` retains warnings and errors. CI accepts at most one existing
@@ -37,8 +36,7 @@ expected edits change. Review these workarounds after any upgrade.
 - The verifier checks nine Gerber files for completion. Every pad on the
   front and back mask and paste layers must be flashed exactly once at its
   position and size, including mask and paste margins, and nothing else may
-  be flashed. This covers U7's exposed ground lands and the bare U5 contacts,
-  which must have no paste. Every via and pad hole, including slot ends, must
+  be flashed. This covers U7's exposed ground lands. Every via and pad hole, including slot ends, must
   appear at its position and diameter in the plated or unplated drill file.
   The readers take units and precision from the file headers and compare
   within 2 µm (5 µm for drills), so a KiCad upgrade that only changes
@@ -48,8 +46,8 @@ expected edits change. Review these workarounds after any upgrade.
   that produced the outputs. Inspect the Gerbers in a viewer for copper,
   silkscreen, routing and registration. F.svg and mirrored
   B.svg show each side's copper and silkscreen.
-- `bom.csv` and `placement.csv` cover 37 populated references, including
-  through-hole connectors. U5 and H1–H4 are footprint-only. `positions.csv`
+- `bom.csv` and `placement.csv` cover 45 populated references, including
+  through-hole connectors. H1–H4 are footprint-only. `positions.csv`
   is the raw KiCad export. Positions use KiCad absolute millimetres with Y
   negated and rotation in degrees. Check assembler-specific rotations, origin,
   stock and placement requirements. The checks do not model RF, voltage
@@ -70,8 +68,7 @@ by value and package. A call site gives the value the circuit needs, such as
 `value="5.1k 5%"`, and the one catalog part within it is used; a tighter
 tolerance is accepted. To change or add a part, edit `parts.json` and run
 `nix run .#zener-build`. The `zener` check fails if `catalog.zen` is out of
-date. The atopile sources in `elec/src/parts` still carry their own copies,
-which the board check compares with the catalog.
+date.
 
 `footprints.json` records the reviewed KiCad land patterns, separate from
 assembly and routing. Each ordinary row gives layer, number and pad type
@@ -86,7 +83,7 @@ generate a separate file and inspect the diff before accepting any changes.
 
 ```sh
 mkdir -p build
-python3 elec/tools/footprints.py elec/layout/default/default.kicad_pcb > build/patterns.json
+python3 elec/tools/footprints.py zener/layout/Bedpresence/Bedpresence.kicad_pcb > build/patterns.json
 diff -u elec/catalog/footprints.json build/patterns.json
 ```
 

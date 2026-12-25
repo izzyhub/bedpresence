@@ -33,9 +33,9 @@ V3V3 = io(Power(voltage="3.3V"))
 GND = io(Ground)
 SPI = io(Spi)
 ADC = io(Analog)
+SENSE = io(Net)  # exposed for the ESD clamps, which each cover two channels
 
 POT_A = Net()
-SENSE = Net()
 
 Mcp41010(name="U" + str(n), VDD=V3V3, GND=GND, SPI=SPI, PA0=POT_A, PW0=SENSE, PB0=SENSE)
 Capacitor(

@@ -1,0 +1,22 @@
+"""TI TLV75901PDRVR 1A adjustable LDO, WSON-6 with exposed pad."""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "TLV75901PDRVR"
+PART = PARTS[MPN]
+
+VIN = io(Power(voltage="1.5V to 6V"))
+VOUT = io(Power)
+GND = io(Ground)
+EN = io(Net)
+FB = io(Net)  # 0.55V reference
+
+Component(
+    name="TLV75901",
+    symbol=Symbol(library="TLV75901PDRVR.kicad_sym"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
+    prefix="U",
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
+    pins={"IN": VIN, "OUT": VOUT, "GND": GND, "EP": GND, "EN": EN, "FB": FB},  # pin 5 (DNC) stays open
+)

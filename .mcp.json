@@ -8,7 +8,7 @@
         ".#kicad-mcp-pro",
         "--",
         "--project-dir",
-        "elec/layout/default",
+        "zener/layout/Bedpresence",
         "--profile",
         "analysis",
         "--mode",

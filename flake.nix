@@ -117,7 +117,7 @@
             name = "bedpresence-drc";
             runtimeInputs = [ kicad ];
             text = ''
-              pcb="''${1:-elec/layout/default/default.kicad_pcb}"
+              pcb="''${1:-zener/layout/Bedpresence/Bedpresence.kicad_pcb}"
               out="''${2:-build/drc.json}"
               mkdir -p "$(dirname "$out")"
               exec kicad-cli pcb drc --refill-zones --severity-error --exit-code-violations \
@@ -163,7 +163,7 @@
           ato = app p.atopile "atopile CLI";
           kicad-mcp-pro = app p.kicad-mcp-pro "KiCad MCP Pro server (stdio)";
           pcb = app p.zener "Zener compiler (pcbc)";
-          zener-build = app p.zener-build "Build the Zener port and its KiCad layout";
+          zener-build = app p.zener-build "Build the Zener board and its KiCad layout";
         }
       );
 
@@ -181,19 +181,9 @@
               ./ato.yaml
             ];
           };
-          # Everything `ato build` reads.
-          atoSrc = lib.fileset.toSource {
-            root = ./.;
-            fileset = lib.fileset.unions [
-              ./elec/src
-              ./elec/layout
-              ./ato.yaml
-            ];
-          };
           zenerSrc = lib.fileset.toSource {
             root = ./.;
             fileset = lib.fileset.unions [
-              ./elec/layout
               ./elec/tools
               ./elec/catalog
               ./zener
@@ -208,46 +198,6 @@
             touch $out
           '';
 
-          # Full atopile build, offline: the dependencies are vendored and every
-          # passive is pinned (elec/src/parts), so the part picker is never
-          # called. --frozen fails if the committed PCB is out of date with the
-          # .ato source. The BOM and generated outputs land in $out.
-          ato-build =
-            pkgs.runCommand "bedpresence-ato-build"
-              {
-                nativeBuildInputs = [
-                  p.atopile
-                  p.kicad
-                  pkgs.git
-                ];
-              }
-              ''
-                export HOME=$TMPDIR XDG_CONFIG_HOME=$TMPDIR/config
-                export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring
-                cp -r ${atoSrc} work
-                chmod -R u+w work
-                cd work
-                ato build --frozen
-                mkdir -p $out
-                cp -r build/builds/default/. $out/
-              '';
-
-          # The raw drc app stays strict. CI accepts only the documented USB1 gaps.
-          drc =
-            pkgs.runCommand "bedpresence-drc"
-              {
-                nativeBuildInputs = [
-                  p.kicad
-                  pkgs.python3
-                ];
-              }
-              ''
-                export HOME=$TMPDIR PYTHONPYCACHEPREFIX=$TMPDIR/pycache
-                cd ${src}
-                python3 elec/tools/test_verification.py
-                python3 elec/tools/verify.py elec/layout/default/default.kicad_pcb "$out"
-              '';
-
           # The repo's layout helper scripts still parse the board.
           layout-tools =
             pkgs.runCommand "bedpresence-layout-tools" { nativeBuildInputs = [ pkgs.python3 ]; }
@@ -261,8 +211,10 @@
                 cat $out/layout_check.txt
               '';
 
-          # The Zener port builds offline, its committed layout is in sync with
-          # the source, and it is connected exactly like the atopile board.
+          # The Zener board builds offline, its committed layout is in sync with
+          # the source, and it passes the board, DRC and manufacturing checks.
+          # The raw drc app stays strict; this accepts only the documented USB1
+          # gaps.
           zener =
             pkgs.runCommand "bedpresence-zener"
               {
@@ -278,6 +230,7 @@
                 chmod -R u+w src
                 cd src
                 python3 elec/tools/sync_catalog.py --check
+                python3 elec/tools/test_verification.py
                 cd zener
                 board=layout/Bedpresence/Bedpresence.kicad_pcb
                 cp $board $TMPDIR/committed.kicad_pcb
@@ -287,10 +240,6 @@
                   || { echo "zener/$board is out of sync: run nix run .#zener-build"; exit 1; }
                 mkdir -p $out
                 cd ..
-                python3 elec/tools/netlist.py compare elec/layout/default/default.kicad_pcb \
-                  zener/$board > $out/compare.txt \
-                  || { cat $out/compare.txt; exit 1; }
-                tail -3 $out/compare.txt
                 python3 elec/tools/verify.py zener/$board $out/review
                 cp $out/review/drc.json $out/drc.json
               '';

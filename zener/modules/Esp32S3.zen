@@ -1,7 +1,8 @@
-"""ESP32-S3-WROOM-1 with decoupling, EN pullup/RC and an EN (reset) button.
+"""ESP32-S3-WROOM-1 with decoupling, EN pullup/RC, and reset and boot buttons.
 
-USB is the native USB-Serial/JTAG on IO19/IO20; JTAG is the dedicated pins
-IO39-IO42. Every other GPIO is passed through as an optional io.
+USB is the native USB-Serial/JTAG on IO19/IO20, which is also the debug port;
+JTAG is the dedicated pins IO39-IO42, for a board that wants a separate header.
+IO0 is taken by the boot button. Every other GPIO is passed through as an optional io.
 """
 
 load("@stdlib/interfaces.zen", "Jtag", "Usb2")
@@ -11,7 +12,7 @@ Capacitor = Module("../components/Passives/Capacitor.zen")
 Wroom = Module("../components/ESP32_S3_WROOM_1/ESP32_S3_WROOM_1.zen")
 Button = Module("../components/SKRPACE010/SKRPACE010.zen")
 
-GPIOS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 35, 36, 37, 38, 45, 46, 47, 48]
+GPIOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 35, 36, 37, 38, 45, 46, 47, 48]
 
 V3V3 = io(Power(voltage="3.3V"))
 GND = io(Ground)
@@ -20,12 +21,14 @@ JTAG = io(Jtag, optional=True)
 IO = {n: io("IO" + str(n), Net, optional=True) for n in GPIOS}
 
 EN = Net()
+BOOT = Net()
 
 Wroom(
     name="U7",
     V3V3=V3V3,
     GND=GND,
     EN=EN,
+    IO0=BOOT,
     IO19=USB.D.N,
     IO20=USB.D.P,
     IO39=JTAG.TCK,
@@ -56,3 +59,8 @@ Capacitor(
     P2=GND,
 )
 Button(name="SW1", A=EN, B=GND)
+
+# Hold while tapping reset to force ROM download mode. IO0 is a strapping pin:
+# high boots normally, low downloads.
+Resistor(name="R14", value="10k 1%", package="0402", P1=V3V3, P2=BOOT)
+Button(name="SW2", A=BOOT, B=GND)

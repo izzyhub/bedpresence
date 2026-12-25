@@ -1,7 +1,17 @@
 # bedpresence
 
-ESP32-S3 bed-presence sensor PCB, designed in [atopile](https://atopile.io)
-(`elec/src/bedpresence.ato`) and laid out in KiCad (`elec/layout/default`).
+ESP32-S3 bed-presence sensor PCB, designed in
+[Zener](https://github.com/diodeinc/pcb) (`zener/Bedpresence.zen`) and laid out
+in **KiCad 10** (`zener/layout/Bedpresence`). Older KiCad versions cannot open
+the board.
+
+After changing a `.zen` file or `elec/catalog/parts.json`, or after saving the
+board in KiCad, run `nix run .#zener-build` and commit the result: the `zener`
+check fails if the committed layout differs from what the source generates.
+
+The earlier [atopile](https://atopile.io) design (`elec/src`,
+`elec/layout/default`) is kept for reference and is no longer developed. Its
+layout is unfinished and CI does not check it.
 
 ## Board verification
 
@@ -22,8 +32,8 @@ nix develop          # shell with ato, kicad, kicad-cli, kicad-mcp-pro, uv
 direnv allow
 
 nix run .#build      # ato build (offline; updates the PCB from the .ato source)
-nix run .#drc        # KiCad DRC on the committed layout -> build/drc.json
-nix run .#zener-build  # build the Zener port in zener/ (offline, no account)
+nix run .#drc        # KiCad DRC on the Zener board -> build/drc.json
+nix run .#zener-build  # build the board in zener/ (offline, no account)
 nix flake check      # offline checks (below)
 ```
 
@@ -31,12 +41,10 @@ nix flake check      # offline checks (below)
 
 | check           | what                                                                      |
 | --------------- | ------------------------------------------------------------------------- |
-| `ato-build`     | full `ato build --frozen`: fails if the PCB is out of date with the source |
-| `drc`           | Board and manufacturing checks with four documented USB1 exceptions |
 | `layout-tools`  | `elec/tools/*.py` compile and `layout_check.py` / `render_board.py` run   |
 | `atopile-smoke` | the packaged `ato` starts                                                 |
 | `formatting`    | `nixfmt --check flake.nix`                                                |
-| `zener`         | the Zener port (`zener/`) builds, its layout is in sync, netlist matches  |
+| `zener`         | the board builds, its layout is in sync, and it passes the circuit, DRC (four documented USB1 exceptions) and manufacturing checks |
 
 The flake builds atopile from nixpkgs with `ATOPILE_ZIG_CPU=baseline`. The
 cache.nixos.org binary has its Zig extensions compiled for the builder's CPU
@@ -66,8 +74,8 @@ part directory by hand, as above.
 ## CI
 
 `.gitea/workflows/ci.yml` runs on sophie's host Nix runners (`nix-build`):
-`nix flake check`, then uploads the DRC report and the ato build outputs (BOM,
-PCB, pinout) as an artifact. `.github/workflows/ci.yml` does the same on a
+`nix flake check`, then uploads the DRC report and the reviewed board and
+manufacturing files as an artifact. `.github/workflows/ci.yml` does the same on a
 GitHub `ubuntu-latest` runner, for a GitHub mirror. Gitea ignores
 `.github/workflows` once `.gitea/workflows` exists.
 

@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
 
 jobs:
-  # Offline, sandboxed checks (see `checks` in flake.nix): the full
-  # `ato build --frozen` (fails if the PCB is out of date with the .ato
-  # source), KiCad DRC, the layout helper scripts, and formatting.
+  # Offline, sandboxed checks (see `checks` in flake.nix): the Zener
+  # build (fails if the PCB is out of date with the source) with its board,
+  # DRC and manufacturing checks, the layout helper scripts, and formatting.
   check:
     runs-on: nix-build
     steps:
@@ -31,13 +31,7 @@ jobs:
             cp -rL "$out/review" reports/board-review
             chmod -R u+w reports/board-review
           fi
-          nix run .#drc -- elec/layout/default/default.kicad_pcb reports/drc.json || true
-          # The ato build's outputs (BOM, PCB, pinout, power tree); already
-          # built by the flake check, so this is a cache hit.
-          if out=$(nix build --no-link --print-out-paths .#checks.x86_64-linux.ato-build); then
-            cp -rL "$out" reports/ato-build
-            chmod -R u+w reports/ato-build
-          fi
+          nix run .#drc -- zener/layout/Bedpresence/Bedpresence.kicad_pcb reports/drc.json || true
 
       # Best effort: a Gitea without artifact storage skips it.
       - name: Upload reports
