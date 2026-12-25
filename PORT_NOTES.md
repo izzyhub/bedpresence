@@ -7,8 +7,9 @@ manufacturing files appear in `result/review/`. See the [verification
 guide](elec/catalog/README.md) for check details and limitations.
 
 The board now sets the reference widths and clearances explicitly. Local
-typed wrappers in `zener/components/Passives/` use the original footprints,
-embedded STEP models and LCSC IDs. They cover the fields used here and
+typed wrappers in `zener/components/Passives/` pick the part from the vendored
+catalog by value and package (via the generated `zener/catalog.zen`) and use
+the original footprints and embedded STEP models. They cover the fields used here and
 omit the generic modules' SPICE models and inferred ratings. USB1 A1, B1
 and B12 again use solid zone connections. After refilling, all 30 multi-pin
 nets match, with zero unconnected items and just the four existing USB1

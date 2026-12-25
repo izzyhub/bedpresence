@@ -1,4 +1,9 @@
-"""Advanced Monolithic Systems AMS1117-3.3 LDO, SOT-223 (LCSC C6186)."""
+"""Advanced Monolithic Systems AMS1117-3.3 LDO, SOT-223."""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "AMS1117-3.3"
+PART = PARTS[MPN]
 
 VIN = io(Power(voltage="4.75V to 15V"))
 VOUT = io(Power)
@@ -7,9 +12,9 @@ GND = io(Ground)
 Component(
     name="AMS1117",
     symbol=Symbol(library="AMS1117-3.3.kicad_sym"),
-    footprint=File("SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR.kicad_mod"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
     prefix="U",
-    part=Part(mpn="AMS1117-3.3", manufacturer="Advanced Monolithic Systems"),
-    properties={"LCSC": "C6186"},
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
     pins={"VIN": VIN, "VOUT": VOUT, "GND": GND},
 )

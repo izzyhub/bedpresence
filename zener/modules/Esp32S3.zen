@@ -35,11 +35,9 @@ Wroom(
     **{"IO" + str(n): IO[n] for n in GPIOS},
 )
 
-CL05B104 = dict(mpn="CL05B104KO5NNNC", manufacturer="Samsung Electro-Mechanics")
-CL21A106 = dict(mpn="CL21A106KAYNNNE", manufacturer="Samsung Electro-Mechanics")
-Capacitor(name="C5", value="100nF 10%", package="0402", P1=V3V3, P2=GND, **CL05B104)
-Capacitor(name="C3", value="10uF 10%", package="0805", P1=V3V3, P2=GND, **CL21A106)
-Capacitor(name="C4", value="10uF 10%", package="0805", P1=V3V3, P2=GND, **CL21A106)
+Capacitor(name="C5", value="100nF 10%", package="0402", P1=V3V3, P2=GND)
+Capacitor(name="C3", value="10uF 10%", package="0805", P1=V3V3, P2=GND)
+Capacitor(name="C4", value="10uF 10%", package="0805", P1=V3V3, P2=GND)
 
 # EN/CHIP_PU: 10k pullup + 1uF gives the power-on-reset delay Espressif
 # recommends and debounces the button.
@@ -47,8 +45,6 @@ Resistor(
     name="R1",
     value="10k 1%",
     package="0402",
-    mpn="0402WGF1002TCE",
-    manufacturer="UNI-ROYAL(Uniroyal Elec)",
     P1=V3V3,
     P2=EN,
 )
@@ -56,8 +52,6 @@ Capacitor(
     name="C14",
     value="1uF 10%",
     package="0402",
-    mpn="CL05A105KA5NQNC",
-    manufacturer="Samsung Electro-Mechanics",
     P1=EN,
     P2=GND,
 )

@@ -1,0 +1,19 @@
+# Generated from elec/catalog/parts.json by elec/tools/sync_catalog.py.
+# Do not edit: change the catalog, then run `nix run .#zener-build`.
+
+PARTS = {
+    "0402WGF1001TCE": {"manufacturer": "UNI-ROYAL", "lcsc": "C11702", "footprint": "R0402", "type": "resistor", "package": "0402", "value": "1k 1%"},
+    "0402WGF1002TCE": {"manufacturer": "UNI-ROYAL", "lcsc": "C25744", "footprint": "R0402", "type": "resistor", "package": "0402", "value": "10k 1%"},
+    "0402WGF4021TCE": {"manufacturer": "UNI-ROYAL", "lcsc": "C43251", "footprint": "R0402", "type": "resistor", "package": "0402", "value": "4.02k 1%"},
+    "0402WGF5101TCE": {"manufacturer": "UNI-ROYAL", "lcsc": "C25905", "footprint": "R0402", "type": "resistor", "package": "0402", "value": "5.1k 1%"},
+    "AMS1117-3.3": {"manufacturer": "Advanced Monolithic Systems", "lcsc": "C6186", "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR", "type": "", "package": "", "value": ""},
+    "CL05A105KA5NQNC": {"manufacturer": "Samsung Electro-Mechanics", "lcsc": "C52923", "footprint": "C0402", "type": "capacitor", "package": "0402", "value": "1uF 10%"},
+    "CL05B104KO5NNNC": {"manufacturer": "Samsung Electro-Mechanics", "lcsc": "C1525", "footprint": "C0402", "type": "capacitor", "package": "0402", "value": "100nF 10%"},
+    "CL21A106KAYNNNE": {"manufacturer": "Samsung Electro-Mechanics", "lcsc": "C15850", "footprint": "C0805", "type": "capacitor", "package": "0805", "value": "10uF 10%"},
+    "CL21A226MAQNNNE": {"manufacturer": "Samsung Electro-Mechanics", "lcsc": "C45783", "footprint": "C0805", "type": "capacitor", "package": "0805", "value": "22uF 20%"},
+    "ESP32-S3-WROOM-1-N16R2": {"manufacturer": "Espressif Systems", "lcsc": "C2913205", "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1", "type": "", "package": "", "value": ""},
+    "KH-TYPE-C-16P": {"manufacturer": "Shenzhen Kinghelm Elec", "lcsc": "C709357", "footprint": "USB-C-SMD_KH-TYPE-C-16P", "type": "", "package": "", "value": ""},
+    "MCP41010-I/SN": {"manufacturer": "Microchip Tech", "lcsc": "C17064", "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL", "type": "", "package": "", "value": ""},
+    "SKRPACE010": {"manufacturer": "ALPSALPINE", "lcsc": "C139797", "footprint": "KEY-SMD_4P-L4.2-W3.2-P2.20-LS4.6", "type": "", "package": "", "value": ""},
+    "WJ127-5.0-02P-14-00A": {"manufacturer": "Ningbo Kangnex Elec", "lcsc": "C3703", "footprint": "CONN-TH_2P-P5.00_CPC3703CTR", "type": "", "package": "", "value": ""},
+}
