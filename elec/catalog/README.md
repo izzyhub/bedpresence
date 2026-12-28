@@ -25,7 +25,7 @@ expected edits change. Review these workarounds after any upgrade.
 
 - `board.kicad_pcb` has refilled zones. The verifier uses the reference
   `Bedpresence.kicad_pro` rules for every compiler and preserves title variables.
-  All 28 multi-pin nets are specified independently by physical pin in
+  All 20 multi-pin nets are specified independently by physical pin in
   `elec/tools/bedpresence.py`. The outline and two-layer antenna keepout
   are relative to U7. Placement of other parts remains editable.
 - `drc.json` retains warnings and errors. CI accepts at most one existing
@@ -46,7 +46,7 @@ expected edits change. Review these workarounds after any upgrade.
   that produced the outputs. Inspect the Gerbers in a viewer for copper,
   silkscreen, routing and registration. F.svg and mirrored
   B.svg show each side's copper and silkscreen.
-- `bom.csv` and `placement.csv` cover 45 populated references, including
+- `bom.csv` and `placement.csv` cover 39 populated references, including
   through-hole connectors. H1–H4 are footprint-only. `positions.csv`
   is the raw KiCad export. Positions use KiCad absolute millimetres with Y
   negated and rotation in degrees. Check assembler-specific rotations, origin,

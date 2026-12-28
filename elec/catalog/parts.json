@@ -11,23 +11,23 @@
     "manufacturer": "UNI-ROYAL",
     "value": "10kΩ ±1%"
   },
-  "0402WGF4021TCE": {
+  "0402WGF2001TCE": {
     "footprint": "R0402",
-    "lcsc": "C43251",
+    "lcsc": "C4109",
     "manufacturer": "UNI-ROYAL",
-    "value": "4.02kΩ ±1%"
+    "value": "2kΩ ±1%"
+  },
+  "0402WGF3302TCE": {
+    "footprint": "R0402",
+    "lcsc": "C25779",
+    "manufacturer": "UNI-ROYAL",
+    "value": "33kΩ ±1%"
   },
   "0402WGF5101TCE": {
     "footprint": "R0402",
     "lcsc": "C25905",
     "manufacturer": "UNI-ROYAL",
     "value": "5.1kΩ ±1%"
-  },
-  "0402WGF9091TCE": {
-    "footprint": "R0402",
-    "lcsc": "C11549",
-    "manufacturer": "UNI-ROYAL",
-    "value": "9.09kΩ ±1%"
   },
   "CL05A105KA5NQNC": {
     "footprint": "C0402",
@@ -59,10 +59,10 @@
     "manufacturer": "Shenzhen Kinghelm Elec",
     "value": ""
   },
-  "MCP41010-I/SN": {
-    "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
-    "lcsc": "C17064",
-    "manufacturer": "Microchip Tech",
+  "KT-0603R": {
+    "footprint": "LED_0603_1608Metric",
+    "lcsc": "C2286",
+    "manufacturer": "Hubei KENTO Elec",
     "value": ""
   },
   "MountingHole_3.2_M3_Pad": {
@@ -71,12 +71,6 @@
     "lcsc": "",
     "manufacturer": "",
     "value": ""
-  },
-  "RK73H1ETTP1821F": {
-    "footprint": "R0402",
-    "lcsc": "C2479705",
-    "manufacturer": "KOA",
-    "value": "1.82kΩ ±1%"
   },
   "SKRPACE010": {
     "footprint": "KEY-SMD_4P-L4.2-W3.2-P2.20-LS4.6",

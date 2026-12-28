@@ -1,0 +1,19 @@
+"""KENTO KT-0603R red LED, 0603. Land pattern from KiCad's LED_SMD library: pad 1 is the cathode."""
+
+load("../../catalog.zen", "PARTS")
+
+MPN = "KT-0603R"
+PART = PARTS[MPN]
+
+A = io(Net)
+K = io(Net)
+
+Component(
+    name="KT_0603R",
+    symbol=Symbol("@stdlib/kicad-symbols/Device.kicad_symdir/LED.kicad_sym"),
+    footprint=File(PART["footprint"] + ".kicad_mod"),
+    prefix="D",
+    part=Part(mpn=MPN, manufacturer=PART["manufacturer"]),
+    properties={"LCSC": PART["lcsc"]},
+    pins={"A": A, "K": K},
+)

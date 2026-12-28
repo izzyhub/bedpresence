@@ -2,39 +2,37 @@
 bedpresence: ESP32-S3 bed-presence sensor.
 
 USB-C 5V -> TLV75901 3.3V -> ESP32-S3. Four force-sensitive resistors, each in
-series with an MCP41010 digital pot (used as a rheostat) so the divider can be
-trimmed per sensor; the sense nodes go to ADC1 pins (ADC1 keeps working while
-WiFi is on; ADC2 does not). The pots share one SPI bus with a chip select each.
+a divider with a fixed pull-up and calibrated in firmware. The sense nodes go to
+ADC1 pins (ADC1 keeps working while WiFi is on; ADC2 does not).
 """
 
 load("@stdlib/board.zen", "BoardConfig", "Constraints", "Copper", "DesignRules", "Holes", "NetClass")
-load("@stdlib/interfaces.zen", "Analog", "Spi", "Usb2")
+load("@stdlib/interfaces.zen", "Analog", "Usb2")
 
 UsbC = Module("modules/UsbC.zen")
 Ldo3v3 = Module("modules/Ldo3v3.zen")
 Esp32S3 = Module("modules/Esp32S3.zen")
 FsrChannel = Module("modules/FsrChannel.zen")
 Usblc6 = Module("components/USBLC6_2SC6/USBLC6_2SC6.zen")
+Resistor = Module("components/Passives/Resistor.zen")
+Led = Module("components/KT_0603R/KT_0603R.zen")
 MountingHole = Module("components/MountingHole/MountingHole.zen")
 
 VBUS = Power(voltage="5V")
 V3V3 = Power(voltage="3.3V")
 GND = Ground()
 USB = Usb2()
-SPI_MOSI = Net()
-SPI_SCK = Net()
 
 UsbC(name="USB_IN", VBUS=VBUS, GND=GND, USB=USB)
 Ldo3v3(name="LDO", VIN=VBUS, VOUT=V3V3, GND=GND)
 
-# (ESP32 GPIO for chip select, ESP32 ADC1 GPIO) per FSR channel
-CHANNELS = [(11, 1), (15, 2), (16, 4), (17, 5)]
+# ESP32 ADC1 GPIO per FSR channel
+CHANNELS = [1, 2, 4, 5]
 
-gpio = {"IO12": SPI_SCK, "IO13": SPI_MOSI}
+gpio = {}
 sense = []
-for i, (cs_pin, adc_pin) in enumerate(CHANNELS):
+for i, adc_pin in enumerate(CHANNELS):
     n = i + 1
-    cs = Net("FSR%d_CS" % n)
     adc = Analog("FSR%d_ADC" % n)
     sense.append(Net("FSR%d_SENSE" % n))
     FsrChannel(
@@ -44,15 +42,20 @@ for i, (cs_pin, adc_pin) in enumerate(CHANNELS):
         GND=GND,
         ADC=adc,
         SENSE=sense[i],
-        SPI=Spi("FSR%d_SPI" % n, CS=cs, MOSI=SPI_MOSI, CLK=SPI_SCK),
     )
-    gpio["IO%d" % cs_pin] = cs
     gpio["IO%d" % adc_pin] = adc
 
-# ESD clamps on the FSR terminals: the leads run under bedding and the digipot
-# wiper pins sit directly on the screw terminals. Clamped to 3V3.
+# ESD clamps on the FSR terminals: the leads run under bedding. Clamped to 3V3.
 Usblc6(name="D1", VDD=V3V3, GND=GND, IO1=sense[0], IO2=sense[1])
 Usblc6(name="D2", VDD=V3V3, GND=GND, IO1=sense[2], IO2=sense[3])
+
+# Status LED, driven high from IO21 (not a strapping pin) so the firmware can turn
+# it off at night. About 1.3mA through 1k, dim enough for a bedroom.
+STATUS_LED = Net()
+LED_A = Net()
+gpio["IO21"] = STATUS_LED
+Resistor(name="R15", value="1k 1%", package="0402", P1=STATUS_LED, P2=LED_A)
+Led(name="D4", A=LED_A, K=GND)
 
 # Debugging is over the ESP32-S3's USB-Serial-JTAG, so there is no JTAG header.
 Esp32S3(name="MCU", V3V3=V3V3, GND=GND, USB=USB, **gpio)

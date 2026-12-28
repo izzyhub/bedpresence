@@ -18,9 +18,9 @@ FB = Net()
 # Enabled whenever there is input power.
 Tlv75901(name="U5", VIN=VIN, VOUT=VOUT, GND=GND, EN=VIN, FB=FB)
 
-# VOUT = 0.55V * (1 + 9.09k / 1.82k) = 3.30V
-Resistor(name="R12", value="9.09k 1%", package="0402", P1=VOUT, P2=FB)
-Resistor(name="R13", value="1.82k 1%", package="0402", P1=FB, P2=GND)
+# VOUT = 0.55V * (1 + 10k / 2k) = 3.30V
+Resistor(name="R12", value="10k 1%", package="0402", P1=VOUT, P2=FB)
+Resistor(name="R13", value="2k 1%", package="0402", P1=FB, P2=GND)
 
 # Bulk capacitor on VBUS, then the 1uF the datasheet wants at each pin.
 Capacitor(name="C1", value="10uF 10%", package="0805", voltage="25V", P1=VIN, P2=GND)
