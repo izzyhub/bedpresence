@@ -1,0 +1,25 @@
+* Bedpresence FSR channel: ADC voltage against the pull-up value.
+* Three copies of the divider share one swept pull-up value (the voltage on
+* node rp, in ohms). Each copy has a different sensor resistance.
+*   3V3 - Rpu - SENSE - FSR - GND ; SENSE - 1k - ADC - 100nF - GND
+V33 v33 0 3.3
+Vrp rp 0 33k
+Rrp rp 0 1
+.subckt chan v33 rp adc rfsr=10k
+Rpu v33 sense r='v(rp)'
+Rfsr sense 0 {rfsr}
+Rf sense adc 1k
+Cf adc 0 100n
+.ends
+X1  v33 rp a1meg chan rfsr=1meg
+X2  v33 rp a300k chan rfsr=300k
+X3  v33 rp a100k chan rfsr=100k
+X4  v33 rp a30k  chan rfsr=30k
+X5  v33 rp a10k  chan rfsr=10k
+X6  v33 rp a3k   chan rfsr=3k
+X7  v33 rp a1k   chan rfsr=1k
+.control
+dc Vrp 1k 150k 500
+wrdata pullup_sweep.txt v(a1meg) v(a300k) v(a100k) v(a30k) v(a10k) v(a3k) v(a1k)
+.endc
+.end

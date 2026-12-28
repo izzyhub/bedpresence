@@ -59,3 +59,6 @@ result-*
 # Datasheets atopile downloads next to its parts. The catalog records the LCSC
 # number, which leads to the datasheet. The few already tracked stay tracked.
 elec/src/parts/*/*.pdf
+
+# Data files the simulations write (elec/sim)
+elec/sim/*.txt

@@ -1,0 +1,41 @@
+* 8 kV IEC 61000-4-2 contact discharge (150 pF / 330 ohm) into an FSR terminal.
+* Simplified diode models, not vendor ones. Set clamp=0 to see the strike without the USBLC6.
+.param clamp=1
+Cgun gun 0 150p ic=8k
+Sgun gun g2 ctl 0 swg
+.model swg sw(vt=0.5 ron=1m roff=1g)
+Vctl ctl 0 pulse(0 1 1n 0.5n 0.5n 1 2)
+Rgun g2 sense 330
+Ctrace sense 0 10p
+Rpu v33 sense 33k
+Rf sense adc 1k
+Cf adc 0 100n
+* ESP32 pin protection diodes
+Dpin adc v33 dpin
+Dpin2 0 adc dpin
+.model dpin d(is=1e-12 rs=5 n=1.2)
+* 3V3 rail: 20 uF of ceramics behind a little trace inductance/resistance
+Vreg vr 0 3.3
+Rreg vr v33 0.5
+Crail v33 0 20u ic=3.3
+* USBLC6-2: steering diodes to its VBUS pin (tied to 3V3) and ground, TVS across the rail
+.if (clamp==1)
+Dup sense v33 dst
+Ddn 0 sense dst
+Dtvs 0 v33 dz
+.model dst d(is=1e-11 rs=0.4 n=1.1 cjo=1.5p)
+.model dz d(is=1e-11 rs=0.3 bv=6.1 ibv=1m)
+.endif
+.ic v(adc)=2.48 v(sense)=2.48
+.tran 20p 400n uic
+.control
+run
+let vr4 = v(sense)-v(adc)
+let pr4 = vr4*vr4/1k
+meas tran vsense_pk max v(sense)
+meas tran vr4_pk max vr4
+meas tran e_r4 integ pr4 from=0 to=400n
+meas tran vadc_pk max v(adc)
+meas tran vrail_pk max v(v33)
+.endc
+.end

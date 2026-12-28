@@ -90,6 +90,11 @@ def aperture_size(path, aperture):
         return params[0], params[1]
     if template == "C" and params:
         return params[0], params[0]
+    if template == "RoundRect" and len(params) >= 9:
+        # KiCad's macro for rounded pads: corner radius, then the four corner
+        # centres. The outline extends one radius beyond them.
+        radius, xs, ys = params[0], params[1:9:2], params[2:9:2]
+        return max(xs) - min(xs) + 2 * radius, max(ys) - min(ys) + 2 * radius
     raise ValueError(
         f"{path}: aperture {template} is not supported by verify.py; extend aperture_size"
     )

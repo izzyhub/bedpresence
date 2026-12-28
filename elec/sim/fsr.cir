@@ -1,0 +1,21 @@
+* Bedpresence FSR channel: 3V3 - 33k - SENSE - FSR - GND ; SENSE - 1k - ADC - 100nF - GND
+.param rfsr=100k rpu=33k
+V33 v33 0 3.3
+Rpu v33 sense {rpu}
+Rfsr sense fsrsw {rfsr}
+* someone gets into bed at t=10ms: FSR drops from 100k to 10k (extra 11.1k in parallel)
+S1 sense 0 ctl 0 sw
+.model sw sw(vt=0.5 ron=11.11k roff=1g)
+Vctl ctl 0 pulse(0 1 10m 1u 1u 1 2)
+Vdum fsrsw 0 0
+Rf sense adc 1k
+Cf adc 0 100n
+.tran 20u 40m
+.control
+run
+meas tran v_empty find v(adc) at=9.9m
+meas tran v_occ find v(adc) at=39m
+meas tran t90 when v(adc)=1.004 fall=1
+wrdata fsr_tran.txt v(adc) v(sense)
+.endc
+.end

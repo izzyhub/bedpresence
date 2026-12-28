@@ -13,6 +13,7 @@ from footprints import absolute
 from verify import (
     REFERENCE,
     ROOT,
+    aperture_size,
     assembly_files,
     check_drills,
     check_flashes,
@@ -164,6 +165,20 @@ class BoardTests(unittest.TestCase):
                 with self.subTest(**options):
                     path.write_text(gerber(flashes, **options))
                     self.assertEqual(check_flashes(path, self.tree), len(flashes))
+
+    def test_rounded_apertures(self):
+        # KiCad's RoundRect macro: radius, then four corner centres. A 0.875 x 0.95
+        # pad with 0.21875 corners, as plotted, and the same pad turned 90 degrees.
+        r, x, y = 0.21875, 0.21875, 0.25625
+        for corners, size in [
+            ([x, y, -x, y, -x, -y, x, -y], (0.875, 0.95)),
+            ([y, x, -y, x, -y, -x, y, -x], (0.95, 0.875)),
+        ]:
+            got = aperture_size("layer.gbr", ("RoundRect", [r, *corners, 0]))
+            self.assertAlmostEqual(got[0], size[0])
+            self.assertAlmostEqual(got[1], size[1])
+        with self.assertRaisesRegex(ValueError, "not supported"):
+            aperture_size("layer.gbr", ("Outline5", [1.0]))
 
     def test_gerber_mutations(self):
         flashes = pads(self.tree, "F.Paste")
